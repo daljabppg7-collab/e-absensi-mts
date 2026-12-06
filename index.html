@@ -17,11 +17,6 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f1f5f9; }
     .sidebar-transition { transition: transform 0.25s ease-in-out; }
     .hisa-check { width: 1.3rem; height: 1.3rem; cursor: pointer; }
-    .row-belum-absen {
-      background-color: #fef2f2 !important;
-      outline: 2px solid #ef4444;
-      outline-offset: -2px;
-    }
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; }
@@ -40,8 +35,8 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toastBox" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 hidden max-w-md bg-slate-900 text-white px-4 py-3.5 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5">
-    <span id="toastIcon" class="text-base shrink-0">✅</span>
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+    <span id="toastIcon">✅</span>
     <span id="toastMsg">Pesan</span>
   </div>
 
@@ -307,7 +302,6 @@
     let ACTIVE_KELAS_OP = null;
     let EXCEL_PREVIEW_DATA = [];
     let CURRENT_REKAP_DATA = null;
-    let TOAST_TIMER = null;
 
     // HELPER PENGURUTAN NAMA SISWA BERDASARKAN ABJAD (A-Z)
     function urutkanSiswaAbjad(arr, key = "Nama_Siswa") {
@@ -328,10 +322,9 @@
       const box = document.getElementById("toastBox");
       document.getElementById("toastIcon").innerText = isError ? "⚠️" : "✅";
       document.getElementById("toastMsg").innerText = msg;
-      box.className = `fixed bottom-5 right-5 left-5 sm:left-auto z-50 max-w-md ${isError ? 'bg-red-700' : 'bg-slate-900'} text-white px-4 py-3.5 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5`;
+      box.className = `fixed bottom-5 right-5 z-50 max-w-sm ${isError ? 'bg-red-700' : 'bg-slate-900'} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2`;
       box.classList.remove("hidden");
-      if (TOAST_TIMER) clearTimeout(TOAST_TIMER);
-      TOAST_TIMER = setTimeout(() => box.classList.add("hidden"), 4200);
+      setTimeout(() => box.classList.add("hidden"), 3500);
     }
     function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
@@ -1154,7 +1147,7 @@
       `;
     }
 
-    // --- FORM ISI ABSENSI (BARU = KOSONG SEMUA | EDIT = TERISI SESUAI RIWAYAT) ---
+    // --- FORM ISI ABSENSI (BARU MAUPUN EDIT - TERURUT ABJAD A-Z) ---
     function bukaFormIsiAbsen(editData = null) {
       const { idTugas } = ACTIVE_TUGAS;
 
@@ -1168,7 +1161,7 @@
           sortedEdit.map(d => ({
             ID_Siswa: d.idSiswa,
             Nama_Siswa: d.namaSiswa,
-            status: d.status || "",
+            status: d.status || "H",
             keterangan: d.keterangan
           }))
         );
@@ -1188,7 +1181,7 @@
           sortedSiswa.map(s => ({
             ID_Siswa: s.ID_Siswa,
             Nama_Siswa: s.Nama_Siswa,
-            status: "", // Tampilan awal kosong semua agar guru wajib memeriksa tiap siswa
+            status: "H",
             keterangan: ""
           }))
         );
@@ -1231,7 +1224,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <span class="font-bold text-slate-600 mr-1">Wajib dicentang:</span>
+              <span class="font-bold text-slate-600 mr-1">Keterangan:</span>
               <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold">H = Hadir</span>
               <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 font-bold">I = Izin</span>
               <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold">S = Sakit</span>
@@ -1259,7 +1252,7 @@
               </thead>
               <tbody class="divide-y divide-slate-200">
                 ${listSiswa.map((s, idx) => `
-                  <tr class="hover:bg-slate-50 transition-colors siswa-absen-row" data-idsiswa="${s.ID_Siswa}" data-namasiswa="${s.Nama_Siswa}">
+                  <tr class="hover:bg-slate-50 siswa-absen-row" data-idsiswa="${s.ID_Siswa}">
                     <td class="px-3 py-3 text-center text-slate-500 font-medium">${idx + 1}</td>
                     <td class="px-3 py-3 font-semibold text-slate-800">${s.Nama_Siswa}</td>
                     <td class="px-2 py-3 text-center bg-emerald-50/70">
@@ -1294,20 +1287,20 @@
       `;
     }
 
-    // Eksklusif 1 pilihan per siswa, bisa dikosongkan kembali jika diklik ulang
     function pilihStatusEksklusif(checkbox) {
       const row = checkbox.closest("tr");
-      if (checkbox.checked) {
-        row.classList.remove("row-belum-absen");
-        row.querySelectorAll(".hisa-check").forEach(cb => {
-          if (cb !== checkbox) cb.checked = false;
-        });
+      if (!checkbox.checked) {
+        const chkH = row.querySelector('.hisa-check[data-st="H"]');
+        if (chkH) chkH.checked = true;
+        return;
       }
+      row.querySelectorAll(".hisa-check").forEach(cb => {
+        if (cb !== checkbox) cb.checked = false;
+      });
     }
 
     function setHadirSemua() {
       document.querySelectorAll(".siswa-absen-row").forEach(row => {
-        row.classList.remove("row-belum-absen");
         row.querySelectorAll(".hisa-check").forEach(cb => {
           cb.checked = (cb.getAttribute("data-st") === "H");
         });
@@ -1319,47 +1312,17 @@
       const tanggal = document.getElementById("absenTanggal").value;
       const materi = document.getElementById("absenMateri").value.trim();
 
-      if (!tanggal) {
-        document.getElementById("absenTanggal").focus();
-        return showToast("Tanggal absensi wajib diisi.", true);
-      }
-      if (!materi) {
-        const inputMateri = document.getElementById("absenMateri");
-        inputMateri.scrollIntoView({ behavior: "smooth", block: "center" });
-        inputMateri.focus();
-        return showToast("Materi Hari Ini wajib diisi sebelum menyimpan.", true);
-      }
+      if (!tanggal) return showToast("Tanggal absensi wajib diisi.", true);
+      if (!materi) return showToast("Materi Hari Ini wajib diisi sebelum menyimpan.", true);
 
       const absensi = [];
-      const barisBelumDiisi = [];
-
       document.querySelectorAll(".siswa-absen-row").forEach(row => {
-        row.classList.remove("row-belum-absen");
         const idSiswa = row.getAttribute("data-idsiswa");
-        const namaSiswa = row.getAttribute("data-namasiswa");
         const checked = row.querySelector(".hisa-check:checked");
-
-        if (!checked) {
-          barisBelumDiisi.push({ row, namaSiswa });
-        } else {
-          const status = checked.getAttribute("data-st");
-          const keterangan = row.querySelector(".ket-input").value.trim();
-          absensi.push({ idSiswa, status, keterangan });
-        }
+        const status = checked ? checked.getAttribute("data-st") : "H";
+        const keterangan = row.querySelector(".ket-input").value.trim();
+        absensi.push({ idSiswa, status, keterangan });
       });
-
-      // Validasi: Jika masih ada siswa yang belum dicentang, sorot merah & gulir layar ke siswa pertama
-      if (barisBelumDiisi.length > 0) {
-        barisBelumDiisi.forEach(item => item.row.classList.add("row-belum-absen"));
-        const pertama = barisBelumDiisi[0];
-        pertama.row.scrollIntoView({ behavior: "smooth", block: "center" });
-
-        const infoJumlah = barisBelumDiisi.length === 1
-          ? `Absensi "${pertama.namaSiswa}" belum dicentang! Silakan pilih H, I, S, atau A.`
-          : `${barisBelumDiisi.length} siswa belum diabsen (mulai dari "${pertama.namaSiswa}"). Wajib diisi semua!`;
-        showToast(infoJumlah, true);
-        return;
-      }
 
       showLoading("Menyimpan data absensi...");
       google.script.run.withSuccessHandler(res => {
@@ -1370,11 +1333,13 @@
         }
         showToast(res.message, false);
 
+        // Jika hasil edit pertemuan lama, langsung buka detail pertemuan itu
         if (idPertemuan) {
           bukaDetailPertemuan(idPertemuan);
           return;
         }
 
+        // Jika absen baru, ambil riwayat terbaru (urutan 0 = baru saja disimpan) lalu langsung tampilkan Detail Pertemuan-nya
         google.script.run.withSuccessHandler(rekapRes => {
           if (rekapRes.success && rekapRes.riwayatPertemuan && rekapRes.riwayatPertemuan.length > 0) {
             const terbaru = rekapRes.riwayatPertemuan[0];
@@ -1402,6 +1367,7 @@
         hideLoading();
         if (!res.success) return showToast(res.message, true);
 
+        // Urutkan nama siswa secara abjad A-Z
         res.rekapSiswa = urutkanSiswaAbjad(res.rekapSiswa, "namaSiswa");
         CURRENT_REKAP_DATA = res;
 
