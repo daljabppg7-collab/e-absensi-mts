@@ -8,7 +8,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.json">
-  <!-- Tailwind CSS, SheetJS (Excel), & html2canvas (Export Foto JPG) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -17,6 +16,7 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f1f5f9; }
     .sidebar-transition { transition: transform 0.25s ease-in-out; }
     .hisa-check { width: 1.3rem; height: 1.3rem; cursor: pointer; }
+    .row-belum-absen { background-color: #fef2f2 !important; outline: 2px solid #ef4444; outline-offset: -2px; }
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; }
@@ -26,7 +26,6 @@
 </head>
 <body class="text-slate-800 antialiased">
 
-  <!-- LOADING OVERLAY -->
   <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center">
     <div class="bg-white px-6 py-5 rounded-2xl shadow-xl flex flex-col items-center gap-3">
       <div class="w-10 h-10 border-4 border-blue-900 border-t-transparent rounded-full animate-spin"></div>
@@ -34,15 +33,12 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+  <div id="toastBox" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 hidden max-w-md bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
     <span id="toastIcon">✅</span>
     <span id="toastMsg">Pesan</span>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- HALAMAN 1: LOGIN                                                      -->
-  <!-- ===================================================================== -->
+  <!-- HALAMAN 1: LOGIN -->
   <div id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-blue-950 text-white p-7 text-center">
@@ -68,7 +64,6 @@
           Masuk Aplikasi
         </button>
 
-        <!-- Tombol Instal Aplikasi HP (PWA) -->
         <button type="button" id="btnInstallApp"
           class="hidden w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow transition cursor-pointer">
           📲 Instal Aplikasi ke Layar HP
@@ -81,12 +76,8 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- HALAMAN 2: APLIKASI UTAMA (OPERATOR & GURU)                           -->
-  <!-- ===================================================================== -->
+  <!-- HALAMAN 2: APLIKASI UTAMA -->
   <div id="appView" class="hidden min-h-screen flex flex-col">
-
-    <!-- HEADER BIRU IDENTITAS MTs EL-SYARIEF -->
     <header class="no-print bg-blue-900 text-white h-16 px-4 flex items-center justify-between shadow-md sticky top-0 z-30">
       <div class="flex items-center gap-3">
         <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-blue-800 focus:outline-none cursor-pointer" title="Menu Sidebar">
@@ -112,10 +103,8 @@
     </header>
 
     <div class="flex flex-1 relative">
-      <!-- BACKDROP MOBILE SIDEBAR -->
       <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden"></div>
 
-      <!-- SIDEBAR BIRU TUA -->
       <aside id="sidebar" class="no-print sidebar-transition fixed lg:static inset-y-0 left-0 z-30 w-72 bg-blue-950 text-white flex flex-col shrink-0 -translate-x-full lg:translate-x-0 shadow-xl">
         <div class="p-5 border-b border-blue-900/80">
           <div class="text-xs font-bold uppercase tracking-wider text-blue-300">Navigasi Sistem</div>
@@ -123,25 +112,17 @@
             Semester Ganjil 2026/2027
           </div>
         </div>
-
-        <!-- Konten Sidebar Dinamis (Operator vs Accordion Guru) -->
         <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-1.5"></nav>
-
         <div class="p-4 border-t border-blue-900/80 text-[11px] text-blue-300/80">
           &copy; 2026 MTs El-Syarief
         </div>
       </aside>
 
-      <!-- KONTEN UTAMA -->
-      <main id="mainContent" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto pb-16">
-        <!-- Area dinamis diisi oleh JavaScript -->
-      </main>
+      <main id="mainContent" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto pb-16"></main>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL TAMBAH / EDIT GURU                                              -->
-  <!-- ===================================================================== -->
+  <!-- MODAL TAMBAH / EDIT GURU -->
   <div id="modalGuru" class="fixed inset-0 bg-slate-900/50 z-40 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <h3 id="modalGuruTitle" class="text-lg font-bold text-slate-800 mb-4">Tambah Guru</h3>
@@ -174,9 +155,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL TAMBAH KELAS                                                    -->
-  <!-- ===================================================================== -->
+  <!-- MODAL TAMBAH KELAS -->
   <div id="modalKelas" class="fixed inset-0 bg-slate-900/50 z-40 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl">
       <h3 class="text-lg font-bold text-slate-800 mb-4">Tambah Rombongan Belajar</h3>
@@ -201,9 +180,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL TAMBAH SISWA MANUAL                                             -->
-  <!-- ===================================================================== -->
+  <!-- MODAL TAMBAH SISWA MANUAL -->
   <div id="modalSiswa" class="fixed inset-0 bg-slate-900/50 z-40 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl">
       <h3 class="text-lg font-bold text-slate-800 mb-4">Tambah Siswa Baru</h3>
@@ -227,14 +204,9 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT LOGIKA APLIKASI + BRIDGE API GITHUB                        -->
-  <!-- ===================================================================== -->
   <script>
-    // URL WEB APP GOOGLE APPS SCRIPT (DATABASE SALINAN BARU)
     const API_URL = "https://script.google.com/macros/s/AKfycbyVDCdPmQTcfSr_O4c4mhInafJptt48062wEyguPAYwltk_RDN-QX-2lzGtzoQRmB9r/exec";
 
-    // BRIDGE KOMPATIBILITAS google.script.run -> fetch API
     const google = {
       script: {
         run: (function() {
@@ -271,7 +243,6 @@
       }
     };
 
-    // REGISTRASI PWA & TOMBOL INSTAL HP
     let deferredPrompt = null;
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -294,7 +265,6 @@
       deferredPrompt = null;
     });
 
-    // STATE GLOBAL
     let CURRENT_USER = null;
     let APP_CONFIG = {};
     let GURU_MENU = [];
@@ -303,14 +273,12 @@
     let EXCEL_PREVIEW_DATA = [];
     let CURRENT_REKAP_DATA = null;
 
-    // HELPER PENGURUTAN NAMA SISWA BERDASARKAN ABJAD (A-Z)
     function urutkanSiswaAbjad(arr, key = "Nama_Siswa") {
       return [...arr].sort((a, b) =>
         String(a[key] || "").trim().localeCompare(String(b[key] || "").trim(), "id", { sensitivity: "base" })
       );
     }
 
-    // HELPER UI
     function showLoading(text = "Memuat data...") {
       document.getElementById("loadingText").innerText = text;
       document.getElementById("loadingOverlay").classList.remove("hidden");
@@ -322,9 +290,9 @@
       const box = document.getElementById("toastBox");
       document.getElementById("toastIcon").innerText = isError ? "⚠️" : "✅";
       document.getElementById("toastMsg").innerText = msg;
-      box.className = `fixed bottom-5 right-5 z-50 max-w-sm ${isError ? 'bg-red-700' : 'bg-slate-900'} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2`;
+      box.className = `fixed bottom-5 right-5 left-5 sm:left-auto z-50 max-w-md ${isError ? 'bg-red-700' : 'bg-slate-900'} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2`;
       box.classList.remove("hidden");
-      setTimeout(() => box.classList.add("hidden"), 3500);
+      setTimeout(() => box.classList.add("hidden"), 4000);
     }
     function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
@@ -360,9 +328,7 @@
       return hari[d.getDay()] || "-";
     }
 
-    // =========================================================================
     // LOGIN & LOGOUT
-    // =========================================================================
     function handleLogin(e) {
       e.preventDefault();
       const u = document.getElementById("loginUsername").value;
@@ -412,9 +378,7 @@
       }
     }
 
-    // =========================================================================
-    // BAGIAN A: ANTARMUKA OPERATOR (4 MENU UTAMA)
-    // =========================================================================
+    // ANTARMUKA OPERATOR
     function renderOperatorSidebar(activeMenu = "dashboard") {
       const menus = [
         { id: "dashboard", label: "Dashboard", icon: "📊", action: "loadOperatorDashboard()" },
@@ -514,7 +478,6 @@
       }).updatePengaturan(thn, sem, edt);
     }
 
-    // --- 2. MANAJEMEN KELAS & KELOLA SISWA ---
     function loadManajemenKelas() {
       renderOperatorSidebar("kelas");
       showLoading("Memuat daftar kelas...");
@@ -597,7 +560,6 @@
       }).hapusKelas(idKelas);
     }
 
-    // --- KELOLA SISWA PER KELAS + EXCEL IMPORT/TEMPLATE ---
     function bukaKelolaSiswa(idKelas, namaKelas) {
       ACTIVE_KELAS_OP = { idKelas, namaKelas };
       EXCEL_PREVIEW_DATA = [];
@@ -625,7 +587,6 @@
             </div>
           </div>
 
-          <!-- KOTAK IMPORT EXCEL -->
           <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/70 mb-6">
             <h3 class="text-sm font-bold text-slate-800">Import Data Siswa Excel (.xlsx)</h3>
             <p class="text-xs text-slate-500 mt-0.5 mb-3">Unggah daftar siswa kelas ${namaKelas} menggunakan template 3 kolom (NO, NAMA SISWA, L/P).</p>
@@ -639,7 +600,6 @@
               </label>
             </div>
 
-            <!-- AREA PRATINJAU EXCEL -->
             <div id="excelPreviewBox" class="hidden mt-4 pt-4 border-t border-slate-200">
               <div class="flex items-center justify-between mb-2">
                 <span id="excelPreviewCount" class="text-xs font-bold text-blue-900">0 siswa siap diimpor</span>
@@ -651,7 +611,6 @@
             </div>
           </div>
 
-          <!-- TABEL DAFTAR SISWA (TERURUT ABJAD A-Z) -->
           <div class="bg-white rounded-2xl shadow-xs border border-slate-200/70 overflow-hidden">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b">
@@ -768,7 +727,6 @@
       }).nonaktifkanSiswa(idSiswa);
     }
 
-    // --- 3. MANAJEMEN GURU ---
     function loadManajemenGuru() {
       renderOperatorSidebar("guru");
       showLoading("Memuat daftar guru...");
@@ -858,7 +816,6 @@
       }).simpanGuru(payload);
     }
 
-    // --- 4. PEMBAGIAN TUGAS GURU (CHECKBOX MULTI-KELAS + PILIH SEMUA) ---
     let OP_KELAS_CACHE = [];
 
     function loadPembagianTugas() {
@@ -877,7 +834,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- FORM PENUGASAN -->
             <div class="lg:col-span-6 bg-white p-6 rounded-2xl shadow-xs border border-slate-200/70 space-y-5">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">1. Pilih Guru</label>
@@ -938,7 +894,6 @@
               </button>
             </div>
 
-            <!-- DAFTAR PENUGASAN AKTIF -->
             <div class="lg:col-span-6 bg-white p-6 rounded-2xl shadow-xs border border-slate-200/70">
               <h3 class="text-base font-bold text-slate-800 mb-3">Daftar Penugasan Aktif (${res.penugasan.length})</h3>
               <div class="overflow-y-auto max-h-[520px] divide-y divide-slate-100">
@@ -1017,9 +972,7 @@
       }).hapusPenugasan(idTugas);
     }
 
-    // =========================================================================
-    // BAGIAN B: ANTARMUKA GURU (SIDEBAR ACCORDION, ISI ABSEN, REKAP & RIWAYAT)
-    // =========================================================================
+    // ANTARMUKA GURU
     function loadGuruSidebarAndHome() {
       showLoading("Memuat jadwal mengajar...");
       google.script.run.withSuccessHandler(res => {
@@ -1096,7 +1049,6 @@
       `;
     }
 
-    // --- HALAMAN UTAMA KELAS (2 MENU: ISI ABSEN HARI INI & REKAP ABSEN) ---
     function bukaHalamanKelas(idTugas, idKelas, namaKelas, namaMapel) {
       ACTIVE_TUGAS = { idTugas, idKelas, namaKelas, namaMapel };
 
@@ -1112,7 +1064,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-          <!-- MENU 1: ISI ABSEN HARI INI -->
           <div onclick="bukaFormIsiAbsen()"
             class="bg-white p-6 rounded-2xl shadow-xs border-2 border-transparent hover:border-blue-800 transition cursor-pointer group">
             <div class="w-12 h-12 rounded-xl bg-blue-900 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
@@ -1123,7 +1074,6 @@
             <p class="text-sm text-slate-500 mt-1">Catat materi pembelajaran dan kehadiran siswa untuk pertemuan hari ini.</p>
           </div>
 
-          <!-- MENU 2: REKAP ABSENSI -->
           <div onclick="bukaHalamanRekap('ALL', 'jumlah')"
             class="bg-white p-6 rounded-2xl shadow-xs border-2 border-transparent hover:border-emerald-600 transition cursor-pointer group">
             <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
@@ -1147,7 +1097,7 @@
       `;
     }
 
-    // --- FORM ISI ABSENSI (BARU MAUPUN EDIT - TERURUT ABJAD A-Z) ---
+    // FORM ISI ABSENSI (TAMPILAN AWAL KOSONG SEMUA)
     function bukaFormIsiAbsen(editData = null) {
       const { idTugas } = ACTIVE_TUGAS;
 
@@ -1161,7 +1111,7 @@
           sortedEdit.map(d => ({
             ID_Siswa: d.idSiswa,
             Nama_Siswa: d.namaSiswa,
-            status: d.status || "H",
+            status: d.status || "",
             keterangan: d.keterangan
           }))
         );
@@ -1181,7 +1131,7 @@
           sortedSiswa.map(s => ({
             ID_Siswa: s.ID_Siswa,
             Nama_Siswa: s.Nama_Siswa,
-            status: "H",
+            status: "",
             keterangan: ""
           }))
         );
@@ -1236,7 +1186,6 @@
             </button>
           </div>
 
-          <!-- TABEL ABSENSI SISWA (H, I, S, A BERWARNA - TERURUT ABJAD) -->
           <div class="overflow-x-auto border border-slate-200 rounded-xl">
             <table class="w-full text-sm text-left">
               <thead class="text-white text-xs uppercase">
@@ -1252,7 +1201,7 @@
               </thead>
               <tbody class="divide-y divide-slate-200">
                 ${listSiswa.map((s, idx) => `
-                  <tr class="hover:bg-slate-50 siswa-absen-row" data-idsiswa="${s.ID_Siswa}">
+                  <tr class="hover:bg-slate-50 siswa-absen-row" data-idsiswa="${s.ID_Siswa}" data-namasiswa="${s.Nama_Siswa}">
                     <td class="px-3 py-3 text-center text-slate-500 font-medium">${idx + 1}</td>
                     <td class="px-3 py-3 font-semibold text-slate-800">${s.Nama_Siswa}</td>
                     <td class="px-2 py-3 text-center bg-emerald-50/70">
@@ -1289,18 +1238,17 @@
 
     function pilihStatusEksklusif(checkbox) {
       const row = checkbox.closest("tr");
-      if (!checkbox.checked) {
-        const chkH = row.querySelector('.hisa-check[data-st="H"]');
-        if (chkH) chkH.checked = true;
-        return;
+      if (checkbox.checked) {
+        row.classList.remove("row-belum-absen");
+        row.querySelectorAll(".hisa-check").forEach(cb => {
+          if (cb !== checkbox) cb.checked = false;
+        });
       }
-      row.querySelectorAll(".hisa-check").forEach(cb => {
-        if (cb !== checkbox) cb.checked = false;
-      });
     }
 
     function setHadirSemua() {
       document.querySelectorAll(".siswa-absen-row").forEach(row => {
+        row.classList.remove("row-belum-absen");
         row.querySelectorAll(".hisa-check").forEach(cb => {
           cb.checked = (cb.getAttribute("data-st") === "H");
         });
@@ -1313,16 +1261,34 @@
       const materi = document.getElementById("absenMateri").value.trim();
 
       if (!tanggal) return showToast("Tanggal absensi wajib diisi.", true);
-      if (!materi) return showToast("Materi Hari Ini wajib diisi sebelum menyimpan.", true);
+      if (!materi) {
+        document.getElementById("absenMateri").focus();
+        return showToast("Materi Hari Ini wajib diisi sebelum menyimpan.", true);
+      }
 
       const absensi = [];
+      const belumDiisi = [];
+
       document.querySelectorAll(".siswa-absen-row").forEach(row => {
+        row.classList.remove("row-belum-absen");
         const idSiswa = row.getAttribute("data-idsiswa");
+        const namaSiswa = row.getAttribute("data-namasiswa");
         const checked = row.querySelector(".hisa-check:checked");
-        const status = checked ? checked.getAttribute("data-st") : "H";
-        const keterangan = row.querySelector(".ket-input").value.trim();
-        absensi.push({ idSiswa, status, keterangan });
+
+        if (!checked) {
+          belumDiisi.push({ row, namaSiswa });
+        } else {
+          const status = checked.getAttribute("data-st");
+          const keterangan = row.querySelector(".ket-input").value.trim();
+          absensi.push({ idSiswa, status, keterangan });
+        }
       });
+
+      if (belumDiisi.length > 0) {
+        belumDiisi.forEach(item => item.row.classList.add("row-belum-absen"));
+        belumDiisi[0].row.scrollIntoView({ behavior: "smooth", block: "center" });
+        return showToast(`Absensi "${belumDiisi[0].namaSiswa}" belum dicentang! Silakan isi semua siswa.`, true);
+      }
 
       showLoading("Menyimpan data absensi...");
       google.script.run.withSuccessHandler(res => {
@@ -1333,13 +1299,11 @@
         }
         showToast(res.message, false);
 
-        // Jika hasil edit pertemuan lama, langsung buka detail pertemuan itu
         if (idPertemuan) {
           bukaDetailPertemuan(idPertemuan);
           return;
         }
 
-        // Jika absen baru, ambil riwayat terbaru (urutan 0 = baru saja disimpan) lalu langsung tampilkan Detail Pertemuan-nya
         google.script.run.withSuccessHandler(rekapRes => {
           if (rekapRes.success && rekapRes.riwayatPertemuan && rekapRes.riwayatPertemuan.length > 0) {
             const terbaru = rekapRes.riwayatPertemuan[0];
@@ -1358,7 +1322,7 @@
       });
     }
 
-    // --- HALAMAN REKAP ABSENSI (2 TAB: REKAP JUMLAH H, I, S, A & RIWAYAT PERTEMUAN) ---
+    // REKAP & RIWAYAT
     function bukaHalamanRekap(filterBulan = "ALL", activeTab = "jumlah") {
       const { idTugas, idKelas, namaKelas, namaMapel } = ACTIVE_TUGAS;
       showLoading("Memuat rekap absensi...");
@@ -1367,7 +1331,6 @@
         hideLoading();
         if (!res.success) return showToast(res.message, true);
 
-        // Urutkan nama siswa secara abjad A-Z
         res.rekapSiswa = urutkanSiswaAbjad(res.rekapSiswa, "namaSiswa");
         CURRENT_REKAP_DATA = res;
 
@@ -1393,7 +1356,6 @@
             <p class="text-sm text-slate-500">${namaMapel} — Kelas ${namaKelas} • Semester ${res.info.semesterAktif} ${res.info.tahunPelajaran}</p>
           </div>
 
-          <!-- NAVIGASI 2 TAB -->
           <div class="no-print flex gap-2 border-b border-slate-200 mb-5">
             <button onclick="switchRekapTab('jumlah')" id="tabBtnJumlah"
               class="px-4 py-2.5 text-sm font-bold border-b-2 transition cursor-pointer ${activeTab === 'jumlah' ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500 hover:text-slate-700'}">
@@ -1405,7 +1367,6 @@
             </button>
           </div>
 
-          <!-- TAB 1: REKAP JUMLAH KEHADIRAN (H, I, S, A) -->
           <div id="tabPanelJumlah" class="${activeTab === 'jumlah' ? '' : 'hidden'} print-area bg-white p-5 sm:p-6 rounded-2xl shadow-xs border border-slate-200/70">
             <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-5">
               <div class="flex items-center gap-2.5">
@@ -1425,7 +1386,6 @@
               </div>
             </div>
 
-            <!-- Header Khusus Print PDF -->
             <div class="mb-4">
               <h3 class="text-base font-bold text-slate-800">REKAP ABSENSI SISWA — MTs EL-SYARIEF</h3>
               <p class="text-xs text-slate-500">
@@ -1462,7 +1422,6 @@
             <div class="mt-3 text-xs text-slate-400">Keterangan: <b>H</b> = Hadir • <b>I</b> = Izin • <b>S</b> = Sakit • <b>A</b> = Alpa</div>
           </div>
 
-          <!-- TAB 2: RIWAYAT PERTEMUAN -->
           <div id="tabPanelRiwayat" class="${activeTab === 'riwayat' ? '' : 'hidden'} space-y-3">
             ${res.riwayatPertemuan.length === 0 ? `
               <div class="bg-white p-8 rounded-2xl text-center text-sm text-slate-400 border border-slate-200/70">
@@ -1521,7 +1480,7 @@
       XLSX.writeFile(wb, `Rekap_${info.namaMapel}_${info.namaKelas}_${filterBulan}.xlsx`);
     }
 
-    // --- DETAIL PERTEMUAN SAAT RIWAYAT DIKLIK (+ DOWNLOAD FOTO JPG) ---
+    // DETAIL PERTEMUAN + DOWNLOAD FOTO JPG
     function bukaDetailPertemuan(idPertemuan) {
       showLoading("Memuat detail pertemuan...");
       google.script.run.withSuccessHandler(res => {
@@ -1593,10 +1552,8 @@
             </table>
           </div>
 
-          <!-- AREA TERSEMBUNYI KHUSUS RENDER GAMBAR JPG (BERSIH & RAPI UNTUK WHATSAPP) -->
           <div style="position: fixed; left: -9999px; top: 0;">
             <div id="jpgExportCanvas" style="width: 720px; background: #ffffff; padding: 32px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #1e293b;">
-              <!-- Header Identitas Ringkas -->
               <div style="border-bottom: 2px solid #1e3a8a; padding-bottom: 14px; margin-bottom: 18px;">
                 <div style="font-size: 18px; font-weight: 800; color: #1e3a8a; letter-spacing: 0.4px; margin-bottom: 10px;">
                   LAPORAN ABSENSI HARIAN — MTs EL-SYARIEF
@@ -1621,7 +1578,6 @@
                 </table>
               </div>
 
-              <!-- Tabel Data Siswa -->
               <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; border: 1px solid #cbd5e1;">
                 <thead>
                   <tr style="background-color: #1e3a8a; color: #ffffff; text-transform: uppercase; font-size: 12px;">
