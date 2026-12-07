@@ -1,11 +1,11 @@
 {
-  "name": "Absen MTs El-Syarief",
-  "short_name": "Absen MTs El-Syarief",
+  "name": "Absensi Digital Online MTs El-Syarief",
+  "short_name": "ABSENSI",
   "description": "Aplikasi Absensi Digital Siswa MTs El-Syarief",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#146c38",
-  "theme_color": "#146c38",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "orientation": "portrait",
   "icons": [
     {
