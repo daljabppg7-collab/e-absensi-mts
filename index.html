@@ -1641,5 +1641,29 @@
       });
     }
   </script>
+  </script>
+
+  <!-- Custom Splash Screen -->
+  <div id="custom-splash" style="position:fixed; inset:0; background:#ffffff; z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; transition:opacity 0.4s ease;">
+    <img src="./icon-512.png" alt="ABDI LEN-MTs" style="width:240px; max-width:75%; height:auto; margin-bottom:20px;">
+    <div style="font-family:sans-serif; font-weight:800; color:#146c38; font-size:22px; letter-spacing:0.5px; line-height:1.3;">
+      ABSENSI DIGITAL<br>
+      <span style="font-size:17px; font-weight:700;">ONLINE MTs EL-SYARIEF</span>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        var splash = document.getElementById('custom-splash');
+        if (splash) {
+          splash.style.opacity = '0';
+          setTimeout(function() { splash.style.display = 'none'; }, 400);
+        }
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
 </body>
 </html>
