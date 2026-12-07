@@ -90,25 +90,25 @@
 
   <!-- HALAMAN 2: APLIKASI UTAMA -->
   <div id="appView" class="hidden min-h-screen flex flex-col">
-    <header class="no-print bg-blue-900 text-white h-16 px-4 flex items-center justify-between shadow-md sticky top-0 z-30">
+    <header class="no-print bg-[#146c38] text-white h-16 px-4 flex items-center justify-between shadow-md sticky top-0 z-30">
       <div class="flex items-center gap-3">
-        <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-blue-800 focus:outline-none cursor-pointer" title="Menu Sidebar">
+        <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-[#0f542b] focus:outline-none cursor-pointer" title="Menu Sidebar">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
         <div>
           <div class="font-bold text-sm sm:text-base tracking-wide leading-tight">ABSEN MTs EL-SYARIEF</div>
-          <div id="headerSubtitle" class="text-[11px] text-blue-200 font-medium">SEMESTER GANJIL 2026/2027</div>
+          <div id="headerSubtitle" class="text-[11px] text-emerald-100 font-medium">SEMESTER GANJIL 2026/2027</div>
         </div>
       </div>
 
       <div class="flex items-center gap-3">
         <div class="text-right hidden sm:block">
           <div id="userDisplayName" class="text-sm font-semibold leading-tight">Nama Pengguna</div>
-          <div id="userDisplayRole" class="text-[11px] text-blue-200 uppercase tracking-wider">Role</div>
+          <div id="userDisplayRole" class="text-[11px] text-emerald-100 uppercase tracking-wider">Role</div>
         </div>
-        <button onclick="logout()" class="bg-blue-950/70 hover:bg-red-600 text-xs font-semibold px-3 py-2 rounded-lg border border-blue-700/60 transition cursor-pointer">
+        <button onclick="logout()" class="bg-[#0d4a26]/80 hover:bg-red-600 text-xs font-semibold px-3 py-2 rounded-lg border border-emerald-700/60 transition cursor-pointer">
           Keluar
         </button>
       </div>
@@ -117,15 +117,15 @@
     <div class="flex flex-1 relative">
       <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden"></div>
 
-      <aside id="sidebar" class="no-print sidebar-transition fixed lg:static inset-y-0 left-0 z-30 w-72 bg-blue-950 text-white flex flex-col shrink-0 -translate-x-full lg:translate-x-0 shadow-xl">
-        <div class="p-5 border-b border-blue-900/80">
-          <div class="text-xs font-bold uppercase tracking-wider text-blue-300">Navigasi Sistem</div>
-          <div id="sidebarSemesterBadge" class="mt-1 inline-block bg-blue-900 text-blue-100 text-xs font-semibold px-2.5 py-1 rounded-md">
+      <aside id="sidebar" class="no-print sidebar-transition fixed lg:static inset-y-0 left-0 z-30 w-72 bg-[#0d4a26] text-white flex flex-col shrink-0 -translate-x-full lg:translate-x-0 shadow-xl">
+        <div class="p-5 border-b border-[#146c38]/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Navigasi Sistem</div>
+          <div id="sidebarSemesterBadge" class="mt-1 inline-block bg-[#146c38] text-emerald-50 text-xs font-semibold px-2.5 py-1 rounded-md">
             Semester Ganjil 2026/2027
           </div>
         </div>
         <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-1.5"></nav>
-        <div class="p-4 border-t border-blue-900/80 text-[11px] text-blue-300/80">
+        <div class="p-4 border-t border-[#146c38]/80 text-[11px] text-emerald-200/80">
           &copy; 2026 MTs El-Syarief
         </div>
       </aside>
@@ -161,7 +161,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-3">
           <button type="button" onclick="closeModal('modalGuru')" class="px-4 py-2 rounded-xl border text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">Batal</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800 cursor-pointer">Simpan</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#146c38] text-white text-sm font-semibold hover:bg-[#0f542b] cursor-pointer">Simpan</button>
         </div>
       </form>
     </div>
@@ -186,7 +186,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-3">
           <button type="button" onclick="closeModal('modalKelas')" class="px-4 py-2 rounded-xl border text-sm font-semibold text-slate-600 cursor-pointer">Batal</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800 cursor-pointer">Simpan Kelas</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#146c38] text-white text-sm font-semibold hover:bg-[#0f542b] cursor-pointer">Simpan Kelas</button>
         </div>
       </form>
     </div>
@@ -210,7 +210,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-3">
           <button type="button" onclick="closeModal('modalSiswa')" class="px-4 py-2 rounded-xl border text-sm font-semibold text-slate-600 cursor-pointer">Batal</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800 cursor-pointer">Simpan Siswa</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#146c38] text-white text-sm font-semibold hover:bg-[#0f542b] cursor-pointer">Simpan Siswa</button>
         </div>
       </form>
     </div>
@@ -420,7 +420,7 @@
 
       document.getElementById("sidebarNav").innerHTML = menus.map(m => `
         <button onclick="${m.action}; if(window.innerWidth<1024) toggleSidebar(false);"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer ${activeMenu === m.id ? 'bg-blue-800 text-white shadow-sm' : 'text-blue-100 hover:bg-blue-900/70'}">
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer ${activeMenu === m.id ? 'bg-[#146c38] text-white shadow-sm' : 'text-emerald-100 hover:bg-[#146c38]/60'}">
           <span>${m.icon}</span>
           <span>${m.label}</span>
         </button>
@@ -444,7 +444,7 @@
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/70">
               <div class="text-xs font-bold text-slate-400 uppercase">Total Kelas</div>
-              <div class="text-3xl font-bold text-blue-900 mt-1">${s.totalKelas}</div>
+              <div class="text-3xl font-bold text-[#146c38] mt-1">${s.totalKelas}</div>
             </div>
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/70">
               <div class="text-xs font-bold text-slate-400 uppercase">Siswa Aktif</div>
@@ -452,7 +452,7 @@
             </div>
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/70">
               <div class="text-xs font-bold text-slate-400 uppercase">Guru Aktif</div>
-              <div class="text-3xl font-bold text-indigo-600 mt-1">${s.totalGuru}</div>
+              <div class="text-3xl font-bold text-teal-600 mt-1">${s.totalGuru}</div>
             </div>
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/70">
               <div class="text-xs font-bold text-slate-400 uppercase">Mata Pelajaran</div>
@@ -481,7 +481,7 @@
                   <option value="TIDAK" ${APP_CONFIG.Izinkan_Guru_Edit_Absen === 'TIDAK' ? 'selected' : ''}>Terkunci setelah disimpan</option>
                 </select>
               </div>
-              <button type="submit" class="bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
+              <button type="submit" class="bg-[#146c38] hover:bg-[#0f542b] text-white text-sm font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
                 Simpan Pengaturan
               </button>
             </form>
@@ -524,7 +524,7 @@
               <h2 class="text-2xl font-bold text-slate-800">Manajemen Kelas</h2>
               <p class="text-sm text-slate-500">Daftar rombongan belajar aktif (${list.length} Kelas)</p>
             </div>
-            <button onclick="openModal('modalKelas')" class="bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs cursor-pointer">
+            <button onclick="openModal('modalKelas')" class="bg-[#146c38] hover:bg-[#0f542b] text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs cursor-pointer">
               + Tambah Kelas
             </button>
           </div>
@@ -535,17 +535,17 @@
           const perTingkat = list.filter(k => k.Tingkat === t);
           html += `
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/70">
-              <h3 class="text-sm font-bold uppercase tracking-wider text-blue-900 mb-3">Kelas ${t}</h3>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-[#146c38] mb-3">Kelas ${t}</h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 ${perTingkat.length === 0 ? `<p class="text-xs text-slate-400">Belum ada kelas.</p>` : perTingkat.map(k => `
-                  <div class="border border-slate-200 rounded-xl p-4 flex items-center justify-between hover:border-blue-400 transition">
+                  <div class="border border-slate-200 rounded-xl p-4 flex items-center justify-between hover:border-emerald-500 transition">
                     <div>
                       <div class="font-bold text-base text-slate-800">${k.Nama_Kelas}</div>
                       <div class="text-xs text-slate-500 mt-0.5">${k.jumlahSiswa} Siswa (L: ${k.laki} | P: ${k.perempuan})</div>
                     </div>
                     <div class="flex items-center gap-1.5">
                       <button onclick="bukaKelolaSiswa('${k.ID_Kelas}', '${k.Nama_Kelas}')"
-                        class="bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
+                        class="bg-emerald-50 hover:bg-emerald-100 text-[#146c38] text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
                         Kelola Siswa
                       </button>
                       <button onclick="konfirmasiHapusKelas('${k.ID_Kelas}', '${k.Nama_Kelas}')" title="Hapus Kelas"
@@ -604,7 +604,7 @@
 
         document.getElementById("mainContent").innerHTML = `
           <div class="mb-5">
-            <button onclick="loadManajemenKelas()" class="text-xs font-bold text-blue-900 hover:underline mb-2 inline-block cursor-pointer">
+            <button onclick="loadManajemenKelas()" class="text-xs font-bold text-[#146c38] hover:underline mb-2 inline-block cursor-pointer">
               ← Kembali ke Daftar Kelas
             </button>
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -612,7 +612,7 @@
                 <h2 class="text-2xl font-bold text-slate-800">Manajemen Siswa — Kelas ${namaKelas}</h2>
                 <p class="text-sm text-slate-500">Total: <b>${siswa.length} Siswa</b> (Laki-laki: ${laki} / Perempuan: ${peremp})</p>
               </div>
-              <button onclick="openModal('modalSiswa')" class="bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl cursor-pointer">
+              <button onclick="openModal('modalSiswa')" class="bg-[#146c38] hover:bg-[#0f542b] text-white text-sm font-semibold px-4 py-2.5 rounded-xl cursor-pointer">
                 + Tambah Siswa Manual
               </button>
             </div>
@@ -633,8 +633,8 @@
 
             <div id="excelPreviewBox" class="hidden mt-4 pt-4 border-t border-slate-200">
               <div class="flex items-center justify-between mb-2">
-                <span id="excelPreviewCount" class="text-xs font-bold text-blue-900">0 siswa siap diimpor</span>
-                <button onclick="simpanImportExcel()" class="bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer">
+                <span id="excelPreviewCount" class="text-xs font-bold text-[#146c38]">0 siswa siap diimpor</span>
+                <button onclick="simpanImportExcel()" class="bg-[#146c38] hover:bg-[#0f542b] text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer">
                   Simpan Semua ke Kelas ${namaKelas}
                 </button>
               </div>
@@ -659,7 +659,7 @@
                       <td class="px-4 py-3 font-medium text-slate-500">${idx + 1}</td>
                       <td class="px-4 py-3 font-semibold text-slate-800">${s.Nama_Siswa}</td>
                       <td class="px-4 py-3 text-center">
-                        <span class="px-2 py-0.5 rounded-md text-xs font-bold ${s.JK === 'L' ? 'bg-blue-100 text-blue-800' : 'bg-pink-100 text-pink-800'}">${s.JK}</span>
+                        <span class="px-2 py-0.5 rounded-md text-xs font-bold ${s.JK === 'L' ? 'bg-emerald-100 text-emerald-800' : 'bg-pink-100 text-pink-800'}">${s.JK}</span>
                       </td>
                       <td class="px-4 py-3 text-right">
                         <button onclick="konfirmasiSiswaKeluar('${s.ID_Siswa}', '${s.Nama_Siswa}')" class="text-xs text-red-600 hover:underline font-semibold cursor-pointer">
@@ -772,7 +772,7 @@
               <h2 class="text-2xl font-bold text-slate-800">Manajemen Guru</h2>
               <p class="text-sm text-slate-500">Kelola akun login guru dan reset password.</p>
             </div>
-            <button onclick="bukaModalGuru()" class="bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl cursor-pointer">
+            <button onclick="bukaModalGuru()" class="bg-[#146c38] hover:bg-[#0f542b] text-white text-sm font-semibold px-4 py-2.5 rounded-xl cursor-pointer">
               + Tambah Guru
             </button>
           </div>
@@ -800,7 +800,7 @@
                       </span>
                     </td>
                     <td class="px-4 py-3 text-right">
-                      <button onclick='bukaModalGuru(${JSON.stringify(g)})' class="text-xs font-bold text-blue-900 hover:underline cursor-pointer">
+                      <button onclick='bukaModalGuru(${JSON.stringify(g)})' class="text-xs font-bold text-[#146c38] hover:underline cursor-pointer">
                         Edit / Reset Password
                       </button>
                     </td>
@@ -877,7 +877,7 @@
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label class="block text-xs font-bold uppercase text-slate-500">2. Pilih Mata Pelajaran</label>
-                  <button type="button" onclick="promptTambahMapel()" class="text-xs font-bold text-blue-900 hover:underline cursor-pointer">+ Mapel Baru</button>
+                  <button type="button" onclick="promptTambahMapel()" class="text-xs font-bold text-[#146c38] hover:underline cursor-pointer">+ Mapel Baru</button>
                 </div>
                 <select id="tgsMapel" class="w-full px-3.5 py-2.5 border rounded-xl text-sm font-medium">
                   <option value="">-- Pilih Mata Pelajaran --</option>
@@ -889,7 +889,7 @@
                 <div class="flex items-center justify-between mb-2">
                   <label class="block text-xs font-bold uppercase text-slate-500">3. Pilih Kelas yang Diajar</label>
                   <button type="button" onclick="togglePilihSemuaKelas()" id="btnPilihSemua"
-                    class="text-xs font-bold bg-blue-50 text-blue-900 px-3 py-1 rounded-lg hover:bg-blue-100 cursor-pointer">
+                    class="text-xs font-bold bg-emerald-50 text-[#146c38] px-3 py-1 rounded-lg hover:bg-emerald-100 cursor-pointer">
                     Pilih Semua
                   </button>
                 </div>
@@ -903,8 +903,8 @@
                         <div class="text-xs font-bold text-slate-500 mb-1.5">Kelas ${t}</div>
                         <div class="grid grid-cols-3 gap-2">
                           ${klsTingkat.map(k => `
-                            <label class="flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 rounded-lg text-sm font-semibold cursor-pointer hover:border-blue-500">
-                              <input type="checkbox" value="${k.ID_Kelas}" data-nama="${k.Nama_Kelas}" onchange="updatePreviewKelasTerpilih()" class="chk-kelas accent-blue-900 w-4 h-4">
+                            <label class="flex items-center gap-2 bg-white border border-slate-200 px-3 py-2 rounded-lg text-sm font-semibold cursor-pointer hover:border-[#146c38]">
+                              <input type="checkbox" value="${k.ID_Kelas}" data-nama="${k.Nama_Kelas}" onchange="updatePreviewKelasTerpilih()" class="chk-kelas accent-[#146c38] w-4 h-4">
                               <span>${k.Nama_Kelas}</span>
                             </label>
                           `).join("")}
@@ -914,13 +914,13 @@
                   }).join("")}
                 </div>
 
-                <div class="mt-3 p-3 bg-blue-50/70 rounded-xl border border-blue-100 text-xs">
-                  <span class="font-bold text-blue-900">Kelas yang dipilih (<span id="countKelasTerpilih">0</span>):</span>
+                <div class="mt-3 p-3 bg-emerald-50/70 rounded-xl border border-emerald-100 text-xs">
+                  <span class="font-bold text-[#146c38]">Kelas yang dipilih (<span id="countKelasTerpilih">0</span>):</span>
                   <div id="textKelasTerpilih" class="text-slate-600 mt-0.5">Belum ada kelas dicentang</div>
                 </div>
               </div>
 
-              <button onclick="submitPembagianTugas()" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow-xs cursor-pointer">
+              <button onclick="submitPembagianTugas()" class="w-full bg-[#146c38] hover:bg-[#0f542b] text-white font-semibold py-3 rounded-xl shadow-xs cursor-pointer">
                 Simpan Pembagian Tugas
               </button>
             </div>
@@ -934,7 +934,7 @@
                       <div>
                         <div class="font-bold text-sm text-slate-800">${p.Nama_Guru}</div>
                         <div class="text-xs text-slate-500">
-                          <span class="font-semibold text-blue-900">${p.Nama_Mapel}</span> • Kelas <b>${p.Nama_Kelas}</b>
+                          <span class="font-semibold text-[#146c38]">${p.Nama_Mapel}</span> • Kelas <b>${p.Nama_Kelas}</b>
                         </div>
                       </div>
                       <button onclick="konfirmasiHapusTugas('${p.ID_Tugas}')" class="text-xs text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg font-semibold cursor-pointer">
@@ -1018,35 +1018,35 @@
     function renderGuruSidebar() {
       let html = `
         <button onclick="renderGuruHome(); if(window.innerWidth<1024) toggleSidebar(false);"
-          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-blue-100 hover:bg-blue-900/70 transition cursor-pointer">
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-emerald-100 hover:bg-[#146c38]/60 transition cursor-pointer">
           <span>🏠</span>
           <span>Dashboard</span>
         </button>
-        <div class="pt-2 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-blue-400">
+        <div class="pt-2 pb-1 px-3 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
           Mata Pelajaran Anda
         </div>
       `;
 
       if (GURU_MENU.length === 0) {
-        html += `<div class="px-4 py-3 text-xs text-blue-300">Belum ada penugasan kelas dari Operator.</div>`;
+        html += `<div class="px-4 py-3 text-xs text-emerald-200">Belum ada penugasan kelas dari Operator.</div>`;
       } else {
         GURU_MENU.forEach((m, idx) => {
           html += `
             <div class="rounded-xl overflow-hidden">
               <button onclick="toggleAccordionMapel('acc_${m.idMapel}', 'chev_${m.idMapel}')"
-                class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-white hover:bg-blue-900/80 rounded-xl transition cursor-pointer">
+                class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-white hover:bg-[#146c38]/80 rounded-xl transition cursor-pointer">
                 <span class="text-left">${m.namaMapel}</span>
                 <svg id="chev_${m.idMapel}" class="w-4 h-4 transition-transform ${idx === 0 ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
-              <div id="acc_${m.idMapel}" class="${idx === 0 ? '' : 'hidden'} pl-4 pr-2 py-1 space-y-1 bg-blue-900/40 rounded-b-xl">
+              <div id="acc_${m.idMapel}" class="${idx === 0 ? '' : 'hidden'} pl-4 pr-2 py-1 space-y-1 bg-[#146c38]/40 rounded-b-xl">
                 ${m.kelas.map(k => `
                   <button id="nav_tugas_${k.idTugas}"
                     onclick="bukaHalamanKelas('${k.idTugas}', '${k.idKelas}', '${k.namaKelas}', '${m.namaMapel}'); if(window.innerWidth<1024) toggleSidebar(false);"
-                    class="nav-kelas-btn w-full flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-semibold text-blue-100 hover:bg-blue-800 transition cursor-pointer">
+                    class="nav-kelas-btn w-full flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-semibold text-emerald-100 hover:bg-[#146c38] transition cursor-pointer">
                     <span>• ${k.namaKelas}</span>
-                    <span class="text-blue-300">→</span>
+                    <span class="text-emerald-300">→</span>
                   </button>
                 `).join("")}
               </div>
@@ -1066,10 +1066,10 @@
     }
 
     function renderGuruHome() {
-      document.querySelectorAll(".nav-kelas-btn").forEach(b => b.classList.remove("bg-blue-800", "text-white"));
+      document.querySelectorAll(".nav-kelas-btn").forEach(b => b.classList.remove("bg-[#146c38]", "text-white"));
       document.getElementById("mainContent").innerHTML = `
         <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-xs border border-slate-200/70">
-          <div class="inline-block bg-blue-50 text-blue-900 text-xs font-bold px-3 py-1 rounded-full mb-3">
+          <div class="inline-block bg-emerald-50 text-[#146c38] text-xs font-bold px-3 py-1 rounded-full mb-3">
             Assalamu'alaikum, ${CURRENT_USER.nama}
           </div>
           <h2 class="text-2xl font-bold text-slate-800">Selamat Datang di Absen MTs El-Syarief</h2>
@@ -1083,24 +1083,24 @@
     function bukaHalamanKelas(idTugas, idKelas, namaKelas, namaMapel) {
       ACTIVE_TUGAS = { idTugas, idKelas, namaKelas, namaMapel };
 
-      document.querySelectorAll(".nav-kelas-btn").forEach(b => b.classList.remove("bg-blue-800", "text-white"));
+      document.querySelectorAll(".nav-kelas-btn").forEach(b => b.classList.remove("bg-[#146c38]", "text-white"));
       const activeBtn = document.getElementById(`nav_tugas_${idTugas}`);
-      if (activeBtn) activeBtn.classList.add("bg-blue-800", "text-white");
+      if (activeBtn) activeBtn.classList.add("bg-[#146c38]", "text-white");
 
       document.getElementById("mainContent").innerHTML = `
         <div class="mb-6">
-          <div class="text-xs font-bold text-blue-900 uppercase tracking-wider">${namaMapel} / ${namaKelas}</div>
+          <div class="text-xs font-bold text-[#146c38] uppercase tracking-wider">${namaMapel} / ${namaKelas}</div>
           <h2 class="text-2xl font-bold text-slate-800 mt-0.5">Kelas ${namaKelas}</h2>
           <p class="text-sm text-slate-500">Mata Pelajaran: <b>${namaMapel}</b></p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
           <div onclick="bukaFormIsiAbsen()"
-            class="bg-white p-6 rounded-2xl shadow-xs border-2 border-transparent hover:border-blue-800 transition cursor-pointer group">
-            <div class="w-12 h-12 rounded-xl bg-blue-900 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
+            class="bg-white p-6 rounded-2xl shadow-xs border-2 border-transparent hover:border-[#146c38] transition cursor-pointer group">
+            <div class="w-12 h-12 rounded-xl bg-[#146c38] text-white flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
               ✍️
             </div>
-            <div class="text-xs font-bold uppercase text-blue-900">Absensi</div>
+            <div class="text-xs font-bold uppercase text-[#146c38]">Absensi</div>
             <h3 class="text-lg font-bold text-slate-800 mt-0.5">Isi Absen Hari Ini</h3>
             <p class="text-sm text-slate-500 mt-1">Catat materi pembelajaran dan kehadiran siswa untuk pertemuan hari ini.</p>
           </div>
@@ -1175,7 +1175,7 @@
       document.getElementById("mainContent").innerHTML = `
         <div class="mb-5">
           <button onclick="bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')"
-            class="text-xs font-bold text-blue-900 hover:underline mb-2 inline-block cursor-pointer">
+            class="text-xs font-bold text-[#146c38] hover:underline mb-2 inline-block cursor-pointer">
             ← Kembali ke Menu Kelas ${namaKelas}
           </button>
           <div class="text-xs font-bold text-slate-400 uppercase">${namaMapel} / ${namaKelas} / ${idPertemuan ? 'Edit Absen' : 'Isi Absen'}</div>
@@ -1183,7 +1183,7 @@
             ${idPertemuan ? 'Edit Absensi Siswa' : 'Absensi Siswa'}
           </h2>
           <div class="mt-1.5">
-            <span class="inline-flex items-center gap-1.5 bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1 rounded-full">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-[#146c38] text-xs font-bold px-3 py-1 rounded-full">
               📘 Pertemuan ke-${pertemuanKe}
             </span>
           </div>
@@ -1249,7 +1249,7 @@
                     </td>
                     <td class="px-3 py-2">
                       <input type="text" value="${s.keterangan || ''}" placeholder="Ket..."
-                        class="ket-input w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-blue-800">
+                        class="ket-input w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-[#146c38]">
                     </td>
                   </tr>
                 `).join("")}
@@ -1259,7 +1259,7 @@
 
           <div class="flex justify-end pt-2">
             <button onclick="simpanFormAbsensi('${idPertemuan || ''}')"
-              class="w-full sm:w-auto bg-blue-900 hover:bg-blue-800 text-white font-semibold px-6 py-3 rounded-xl shadow-md cursor-pointer">
+              class="w-full sm:w-auto bg-[#146c38] hover:bg-[#0f542b] text-white font-semibold px-6 py-3 rounded-xl shadow-md cursor-pointer">
               💾 Simpan Absensi
             </button>
           </div>
@@ -1379,7 +1379,7 @@
         document.getElementById("mainContent").innerHTML = `
           <div class="no-print mb-5">
             <button onclick="bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')"
-              class="text-xs font-bold text-blue-900 hover:underline mb-2 inline-block cursor-pointer">
+              class="text-xs font-bold text-[#146c38] hover:underline mb-2 inline-block cursor-pointer">
               ← Kembali ke Menu Kelas ${namaKelas}
             </button>
             <div class="text-xs font-bold text-slate-400 uppercase">${namaMapel} / ${namaKelas} / Rekap Absensi</div>
@@ -1389,11 +1389,11 @@
 
           <div class="no-print flex gap-2 border-b border-slate-200 mb-5">
             <button onclick="switchRekapTab('jumlah')" id="tabBtnJumlah"
-              class="px-4 py-2.5 text-sm font-bold border-b-2 transition cursor-pointer ${activeTab === 'jumlah' ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500 hover:text-slate-700'}">
+              class="px-4 py-2.5 text-sm font-bold border-b-2 transition cursor-pointer ${activeTab === 'jumlah' ? 'border-[#146c38] text-[#146c38]' : 'border-transparent text-slate-500 hover:text-slate-700'}">
               Rekap Jumlah
             </button>
             <button onclick="switchRekapTab('riwayat')" id="tabBtnRiwayat"
-              class="px-4 py-2.5 text-sm font-bold border-b-2 transition cursor-pointer ${activeTab === 'riwayat' ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500 hover:text-slate-700'}">
+              class="px-4 py-2.5 text-sm font-bold border-b-2 transition cursor-pointer ${activeTab === 'riwayat' ? 'border-[#146c38] text-[#146c38]' : 'border-transparent text-slate-500 hover:text-slate-700'}">
               Riwayat Pertemuan (${res.info.totalPertemuanSemua})
             </button>
           </div>
@@ -1460,11 +1460,11 @@
               </div>
             ` : res.riwayatPertemuan.map(p => `
               <div onclick="bukaDetailPertemuan('${p.idPertemuan}')"
-                class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/70 hover:border-blue-800 transition cursor-pointer flex flex-wrap items-center justify-between gap-3">
+                class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/70 hover:border-[#146c38] transition cursor-pointer flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div class="flex items-center gap-2">
                     <span class="font-bold text-base text-slate-800">${formatTanggalIndo(p.tanggal)}</span>
-                    <span class="bg-blue-50 text-blue-900 text-xs font-bold px-2.5 py-0.5 rounded-full">Pertemuan ke-${p.pertemuanKe}</span>
+                    <span class="bg-emerald-50 text-[#146c38] text-xs font-bold px-2.5 py-0.5 rounded-full">Pertemuan ke-${p.pertemuanKe}</span>
                   </div>
                   <div class="text-xs text-slate-400 uppercase font-bold mt-2">Materi Pembelajaran</div>
                   <div class="text-sm font-medium text-slate-700">${p.materi}</div>
@@ -1473,7 +1473,7 @@
                   <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full">
                     ✓ Tersimpan
                   </span>
-                  <div class="text-xs text-blue-900 font-semibold mt-1.5">Lihat Detail →</div>
+                  <div class="text-xs text-[#146c38] font-semibold mt-1.5">Lihat Detail →</div>
                 </div>
               </div>
             `).join("")}
@@ -1487,8 +1487,8 @@
       document.getElementById("tabPanelJumlah").classList.toggle("hidden", !isJumlah);
       document.getElementById("tabPanelRiwayat").classList.toggle("hidden", isJumlah);
 
-      document.getElementById("tabBtnJumlah").className = `px-4 py-2.5 text-sm font-bold border-b-2 transition cursor-pointer ${isJumlah ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500'}`;
-      document.getElementById("tabBtnRiwayat").className = `px-4 py-2.5 text-sm font-bold border-b-2 transition cursor-pointer ${!isJumlah ? 'border-blue-900 text-blue-900' : 'border-transparent text-slate-500'}`;
+      document.getElementById("tabBtnJumlah").className = `px-4 py-2.5 text-sm font-bold border-b-2 transition cursor-pointer ${isJumlah ? 'border-[#146c38] text-[#146c38]' : 'border-transparent text-slate-500'}`;
+      document.getElementById("tabBtnRiwayat").className = `px-4 py-2.5 text-sm font-bold border-b-2 transition cursor-pointer ${!isJumlah ? 'border-[#146c38] text-[#146c38]' : 'border-transparent text-slate-500'}`;
     }
 
     function exportRekapExcel(filterBulan) {
@@ -1532,7 +1532,7 @@
         document.getElementById("mainContent").innerHTML = `
           <div class="mb-5">
             <button onclick="bukaHalamanRekap('ALL', 'riwayat')"
-              class="text-xs font-bold text-blue-900 hover:underline mb-2 inline-block cursor-pointer">
+              class="text-xs font-bold text-[#146c38] hover:underline mb-2 inline-block cursor-pointer">
               ← Kembali ke Riwayat Pertemuan
             </button>
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1584,55 +1584,70 @@
           </div>
 
           <div style="position: fixed; left: -9999px; top: 0;">
-            <div id="jpgExportCanvas" style="width: 720px; background: #ffffff; padding: 32px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #1e293b;">
-              <div style="border-bottom: 2px solid #1e3a8a; padding-bottom: 14px; margin-bottom: 18px;">
-                <div style="font-size: 18px; font-weight: 800; color: #1e3a8a; letter-spacing: 0.4px; margin-bottom: 10px;">
-                  LAPORAN ABSENSI HARIAN — MTs EL-SYARIEF
-                </div>
-                <table style="width: 100%; border-collapse: collapse; font-size: 13.5px;">
+            <div id="jpgExportCanvas" style="width: 720px; background: #ffffff; padding: 32px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #0f172a;">
+              <div style="border-bottom: 2.5px solid #146c38; padding-bottom: 14px; margin-bottom: 18px;">
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
                   <tr>
-                    <td style="width: 54%; padding: 3px 0; color: #475569;">
-                      Absensi tanggal: <strong style="color: #0f172a;">${tglIndo}</strong>
+                    <td style="width: 66px; vertical-align: middle; padding-right: 14px;">
+                      <img src="./icon-192.png" alt="Logo MTs El-Syarief" style="width: 58px; height: 58px; object-fit: contain; display: block;">
                     </td>
-                    <td style="width: 46%; padding: 3px 0; color: #475569;">
-                      Hari: <strong style="color: #0f172a;">${hariIndo}</strong>
+                    <td style="vertical-align: middle;">
+                      <div style="font-size: 18px; font-weight: 800; color: #146c38; letter-spacing: 0.4px; line-height: 1.25;">
+                        LAPORAN ABSENSI HARIAN — MTs EL-SYARIEF
+                      </div>
+                      <div style="font-size: 12.5px; font-weight: 600; color: #334155; margin-top: 2px;">
+                        Sistem Informasi Kehadiran Siswa Digital
+                      </div>
                     </td>
                   </tr>
+                </table>
+
+                <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #0f172a;">
                   <tr>
-                    <td style="padding: 3px 0; color: #475569;">
-                      Mata Pelajaran: <strong style="color: #0f172a;">${p.namaMapel}</strong>
-                    </td>
-                    <td style="padding: 3px 0; color: #475569;">
-                      Kelas: <strong style="color: #0f172a;">${p.namaKelas}</strong>
-                    </td>
+                    <td style="width: 132px; padding: 3px 0; font-weight: 600; color: #1e293b;">Absensi tanggal</td>
+                    <td style="width: 14px; padding: 3px 0; font-weight: 600; color: #1e293b;">:</td>
+                    <td style="width: 245px; padding: 3px 0; font-weight: 700; color: #0f172a;">${tglIndo}</td>
+                    <td style="width: 55px; padding: 3px 0; font-weight: 600; color: #1e293b;">Hari</td>
+                    <td style="width: 14px; padding: 3px 0; font-weight: 600; color: #1e293b;">:</td>
+                    <td style="padding: 3px 0; font-weight: 700; color: #0f172a;">${hariIndo}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 3px 0; font-weight: 600; color: #1e293b;">Mata Pelajaran</td>
+                    <td style="padding: 3px 0; font-weight: 600; color: #1e293b;">:</td>
+                    <td style="padding: 3px 0; font-weight: 700; color: #0f172a;">${p.namaMapel}</td>
+                    <td style="padding: 3px 0; font-weight: 600; color: #1e293b;">Kelas</td>
+                    <td style="padding: 3px 0; font-weight: 600; color: #1e293b;">:</td>
+                    <td style="padding: 3px 0; font-weight: 700; color: #0f172a;">${p.namaKelas}</td>
                   </tr>
                 </table>
               </div>
 
               <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; border: 1px solid #cbd5e1;">
                 <thead>
-                  <tr style="background-color: #1e3a8a; color: #ffffff; text-transform: uppercase; font-size: 12px;">
-                    <th style="padding: 10px 8px; width: 46px; text-align: center; border-right: 1px solid #3b82f6;">NO</th>
-                    <th style="padding: 10px 12px; text-align: left; border-right: 1px solid #3b82f6;">NAMA SISWA</th>
-                    <th style="padding: 10px 8px; width: 110px; text-align: center; border-right: 1px solid #3b82f6;">STATUS</th>
-                    <th style="padding: 10px 12px; text-align: left;">KETERANGAN</th>
+                  <tr style="background-color: #146c38; color: #ffffff; text-transform: uppercase; font-size: 12px;">
+                    <th style="padding: 10px 8px; width: 46px; text-align: center; vertical-align: middle; border-right: 1px solid #1e8749;">NO</th>
+                    <th style="padding: 10px 12px; text-align: left; vertical-align: middle; border-right: 1px solid #1e8749;">NAMA SISWA</th>
+                    <th style="padding: 10px 8px; width: 110px; text-align: center; vertical-align: middle; border-right: 1px solid #1e8749;">STATUS</th>
+                    <th style="padding: 10px 12px; text-align: left; vertical-align: middle;">KETERANGAN</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${list.map((d, idx) => {
-                    let bgStatus = "#dcfce7", txtStatus = "#15803d", labelStatus = "Hadir";
-                    if (d.status === "A") { bgStatus = "#fee2e2"; txtStatus = "#b91c1c"; labelStatus = "Alpa"; }
-                    else if (d.status === "I") { bgStatus = "#e0f2fe"; txtStatus = "#0369a1"; labelStatus = "Izin"; }
-                    else if (d.status === "S") { bgStatus = "#fef3c7"; txtStatus = "#b45309"; labelStatus = "Sakit"; }
+                    let bgBadge = "#dcfce7", txtBadge = "#15803d", labelStatus = "Hadir";
+                    if (d.status === "A") { bgBadge = "#fee2e2"; txtBadge = "#b91c1c"; labelStatus = "Alpa"; }
+                    else if (d.status === "I") { bgBadge = "#e0f2fe"; txtBadge = "#0369a1"; labelStatus = "Izin"; }
+                    else if (d.status === "S") { bgBadge = "#fef3c7"; txtBadge = "#b45309"; labelStatus = "Sakit"; }
 
                     return `
                       <tr style="background-color: ${idx % 2 === 0 ? '#ffffff' : '#f8fafc'}; border-bottom: 1px solid #e2e8f0;">
-                        <td style="padding: 9px 8px; text-align: center; color: #64748b; border-right: 1px solid #e2e8f0;">${idx + 1}</td>
-                        <td style="padding: 9px 12px; font-weight: 600; color: #0f172a; border-right: 1px solid #e2e8f0;">${d.namaSiswa}</td>
-                        <td style="padding: 9px 8px; text-align: center; background-color: ${bgStatus}; color: ${txtStatus}; font-weight: 700; border-right: 1px solid #e2e8f0;">
-                          ${labelStatus}
+                        <td style="padding: 9px 8px; text-align: center; vertical-align: middle; color: #475569; border-right: 1px solid #e2e8f0;">${idx + 1}</td>
+                        <td style="padding: 9px 12px; vertical-align: middle; font-weight: 600; color: #0f172a; border-right: 1px solid #e2e8f0;">${d.namaSiswa}</td>
+                        <td style="padding: 9px 8px; text-align: center; vertical-align: middle; border-right: 1px solid #e2e8f0;">
+                          <span style="display: inline-block; padding: 3px 12px; border-radius: 9999px; background-color: ${bgBadge}; color: ${txtBadge}; font-size: 12px; font-weight: 700;">
+                            ${labelStatus}
+                          </span>
                         </td>
-                        <td style="padding: 9px 12px; color: #475569;">${d.keterangan || "—"}</td>
+                        <td style="padding: 9px 12px; vertical-align: middle; color: #334155;">${d.keterangan || "—"}</td>
                       </tr>
                     `;
                   }).join("")}
