@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Absen MTs El-Syarief</title>
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="theme-color" content="#146c38">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.json">
@@ -12,7 +12,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f1f5f9; }
     .sidebar-transition { transition: transform 0.25s ease-in-out; }
     .hisa-check { width: 1.3rem; height: 1.3rem; cursor: pointer; }
@@ -28,7 +28,7 @@
 
   <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center">
     <div class="bg-white px-6 py-5 rounded-2xl shadow-xl flex flex-col items-center gap-3">
-      <div class="w-10 h-10 border-4 border-blue-900 border-t-transparent rounded-full animate-spin"></div>
+      <div class="w-10 h-10 border-4 border-[#146c38] border-t-transparent rounded-full animate-spin"></div>
       <p id="loadingText" class="text-sm font-semibold text-slate-700">Memuat data...</p>
     </div>
   </div>
@@ -39,28 +39,40 @@
   </div>
 
   <!-- HALAMAN 1: LOGIN -->
-  <div id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900">
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#0a381d] via-[#146c38] to-[#0d4a26]">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
-      <div class="bg-blue-950 text-white p-7 text-center">
-        <div class="w-14 h-14 bg-blue-800/70 border border-blue-400/30 rounded-2xl mx-auto flex items-center justify-center text-2xl font-bold mb-3 shadow-inner">
-          📘
+      <div class="bg-[#146c38] text-white p-7 text-center relative overflow-hidden">
+        <div class="w-20 h-20 bg-white rounded-2xl mx-auto flex items-center justify-center p-2 mb-3.5 shadow-lg">
+          <img src="./icon-192.png" alt="Logo ABDI LEN-MTs" class="w-full h-full object-contain">
         </div>
-        <h1 class="text-xl font-bold tracking-wide">ABSEN</h1>
-        <p class="text-blue-200 text-sm font-medium mt-0.5">MTs EL-SYARIEF</p>
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-wide leading-snug">ABSENSI DIGITAL ONLINE</h1>
+        <p class="text-emerald-100 text-sm font-semibold tracking-wider mt-0.5">MTs EL-SYARIEF</p>
       </div>
       <form id="loginForm" class="p-7 space-y-4" onsubmit="handleLogin(event)">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Username</label>
           <input type="text" id="loginUsername" required placeholder="Masukkan username..."
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-800 text-sm">
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#146c38] focus:border-[#146c38] text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password</label>
-          <input type="password" id="loginPassword" required placeholder="Masukkan password..."
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-800 text-sm">
+          <div class="relative">
+            <input type="password" id="loginPassword" required placeholder="Masukkan password..."
+              class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#146c38] focus:border-[#146c38] text-sm">
+            <button type="button" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan password"
+              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-[#146c38] focus:outline-none cursor-pointer transition">
+              <svg id="eyeIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg id="eyeIconClosed" class="w-5 h-5 hidden text-[#146c38]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
         </div>
         <button type="submit"
-          class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow-md transition cursor-pointer mt-2">
+          class="w-full bg-[#146c38] hover:bg-[#0f542b] text-white font-semibold py-3 rounded-xl shadow-md transition cursor-pointer mt-2">
           Masuk Aplikasi
         </button>
 
@@ -265,6 +277,21 @@
       deferredPrompt = null;
     });
 
+    function togglePasswordVisibility() {
+      const input = document.getElementById("loginPassword");
+      const eyeOpen = document.getElementById("eyeIconOpen");
+      const eyeClosed = document.getElementById("eyeIconClosed");
+      if (input.type === "password") {
+        input.type = "text";
+        eyeOpen.classList.add("hidden");
+        eyeClosed.classList.remove("hidden");
+      } else {
+        input.type = "password";
+        eyeOpen.classList.remove("hidden");
+        eyeClosed.classList.add("hidden");
+      }
+    }
+
     let CURRENT_USER = null;
     let APP_CONFIG = {};
     let GURU_MENU = [];
@@ -357,7 +384,11 @@
       CURRENT_USER = null;
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
-      document.getElementById("loginPassword").value = "";
+      const pwdInput = document.getElementById("loginPassword");
+      pwdInput.value = "";
+      pwdInput.type = "password";
+      document.getElementById("eyeIconOpen")?.classList.remove("hidden");
+      document.getElementById("eyeIconClosed")?.classList.add("hidden");
     }
 
     function initAppShell() {
@@ -1641,9 +1672,8 @@
       });
     }
   </script>
-  </script>
 
-  <!-- Custom Splash Screen -->
+  <!-- Custom Splash Screen (3 Detik) -->
   <div id="custom-splash" style="position:fixed; inset:0; background:#ffffff; z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; transition:opacity 0.4s ease;">
     <img src="./icon-512.png" alt="ABDI LEN-MTs" style="width:240px; max-width:75%; height:auto; margin-bottom:20px;">
     <div style="font-family:sans-serif; font-weight:800; color:#146c38; font-size:22px; letter-spacing:0.5px; line-height:1.3;">
@@ -1663,7 +1693,5 @@
       }, 3000);
     });
   </script>
-</body>
-</html>
 </body>
 </html>
