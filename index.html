@@ -1586,21 +1586,17 @@
           <div style="position: fixed; left: -9999px; top: 0;">
             <div id="jpgExportCanvas" style="width: 720px; background: #ffffff; padding: 32px; font-family: Arial, Helvetica, sans-serif; color: #0f172a;">
               <div style="border-bottom: 2.5px solid #146c38; padding-bottom: 14px; margin-bottom: 18px;">
-                <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
-                  <tr>
-                    <td style="width: 66px; vertical-align: middle; padding-right: 14px;">
-                      <img src="./icon-192.png" alt="Logo MTs El-Syarief" style="width: 58px; height: 58px; object-fit: contain; display: block;">
-                    </td>
-                    <td style="vertical-align: middle;">
-                      <div style="font-size: 18px; font-weight: 800; color: #146c38; letter-spacing: 0.4px; line-height: 1.25;">
-                        LAPORAN ABSENSI HARIAN — MTs EL-SYARIEF
-                      </div>
-                      <div style="font-size: 12.5px; font-weight: 600; color: #334155; margin-top: 2px;">
-                        Sistem Informasi Kehadiran Siswa Digital
-                      </div>
-                    </td>
-                  </tr>
-                </table>
+                <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+                  <img src="./icon-192.png" alt="Logo MTs El-Syarief" style="width: 70px; height: 70px; object-fit: contain; display: block; flex-shrink: 0;">
+                  <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-size: 19px; font-weight: 800; color: #146c38; letter-spacing: 0.4px; line-height: 1.25;">
+                      LAPORAN ABSENSI HARIAN — MTs EL-SYARIEF
+                    </div>
+                    <div style="font-size: 13.5px; font-weight: 600; color: #334155; margin-top: 4px; line-height: 1.25;">
+                      Sistem Informasi Kehadiran Siswa Digital
+                    </div>
+                  </div>
+                </div>
 
                 <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #0f172a;">
                   <tr>
@@ -1626,43 +1622,55 @@
                 <thead>
                   <tr style="background-color: #146c38; color: #ffffff; text-transform: uppercase; font-size: 12px;">
                     <th style="padding: 0; width: 46px; border-right: 1px solid #2b8a52;">
-                      <div style="height: 38px; display: flex; align-items: center; justify-content: center; line-height: 1;">NO</div>
+                      <div style="height: 38px; display: flex; align-items: center; justify-content: center;">
+                        <span style="position: relative; top: -4px; line-height: 1;">NO</span>
+                      </div>
                     </th>
                     <th style="padding: 0; border-right: 1px solid #2b8a52;">
-                      <div style="height: 38px; display: flex; align-items: center; justify-content: center; line-height: 1;">NAMA SISWA</div>
+                      <div style="height: 38px; display: flex; align-items: center; justify-content: center;">
+                        <span style="position: relative; top: -4px; line-height: 1;">NAMA SISWA</span>
+                      </div>
                     </th>
                     <th style="padding: 0; width: 110px; border-right: 1px solid #2b8a52;">
-                      <div style="height: 38px; display: flex; align-items: center; justify-content: center; line-height: 1;">STATUS</div>
+                      <div style="height: 38px; display: flex; align-items: center; justify-content: center;">
+                        <span style="position: relative; top: -4px; line-height: 1;">STATUS</span>
+                      </div>
                     </th>
                     <th style="padding: 0;">
-                      <div style="height: 38px; display: flex; align-items: center; justify-content: center; line-height: 1;">KETERANGAN</div>
+                      <div style="height: 38px; display: flex; align-items: center; justify-content: center;">
+                        <span style="position: relative; top: -4px; line-height: 1;">KETERANGAN</span>
+                      </div>
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   ${list.map((d, idx) => {
-                    let bgBadge = "#dcfce7", txtBadge = "#15803d", labelStatus = "Hadir";
-                    if (d.status === "A") { bgBadge = "#fee2e2"; txtBadge = "#b91c1c"; labelStatus = "Alpa"; }
-                    else if (d.status === "I") { bgBadge = "#e0f2fe"; txtBadge = "#0369a1"; labelStatus = "Izin"; }
-                    else if (d.status === "S") { bgBadge = "#fef3c7"; txtBadge = "#b45309"; labelStatus = "Sakit"; }
+                    let bgStatus = "#dcfce7", txtStatus = "#15803d", labelStatus = "Hadir";
+                    if (d.status === "A") { bgStatus = "#fee2e2"; txtStatus = "#b91c1c"; labelStatus = "Alpa"; }
+                    else if (d.status === "I") { bgStatus = "#e0f2fe"; txtStatus = "#0369a1"; labelStatus = "Izin"; }
+                    else if (d.status === "S") { bgStatus = "#fef3c7"; txtStatus = "#b45309"; labelStatus = "Sakit"; }
 
                     return `
                       <tr style="background-color: ${idx % 2 === 0 ? '#ffffff' : '#f8fafc'}; border-bottom: 1px solid #cbd5e1;">
                         <td style="padding: 0; border-right: 1px solid #cbd5e1;">
-                          <div style="height: 38px; display: flex; align-items: center; justify-content: center; color: #334155; font-weight: 600; line-height: 1;">${idx + 1}</div>
-                        </td>
-                        <td style="padding: 0; border-right: 1px solid #cbd5e1;">
-                          <div style="height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: flex-start; font-weight: 600; color: #0f172a; line-height: 1;">${d.namaSiswa}</div>
-                        </td>
-                        <td style="padding: 0; border-right: 1px solid #cbd5e1;">
                           <div style="height: 38px; display: flex; align-items: center; justify-content: center;">
-                            <div style="display: inline-flex; align-items: center; justify-content: center; min-width: 66px; height: 24px; padding: 0 12px; border-radius: 9999px; background-color: ${bgBadge}; color: ${txtBadge}; font-size: 12px; font-weight: 700; line-height: 1;">
-                              ${labelStatus}
-                            </div>
+                            <span style="position: relative; top: -4px; color: #334155; font-weight: 600; line-height: 1;">${idx + 1}</span>
+                          </div>
+                        </td>
+                        <td style="padding: 0; border-right: 1px solid #cbd5e1;">
+                          <div style="height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: flex-start;">
+                            <span style="position: relative; top: -4px; font-weight: 600; color: #0f172a; line-height: 1;">${d.namaSiswa}</span>
+                          </div>
+                        </td>
+                        <td style="padding: 0; border-right: 1px solid #cbd5e1; background-color: ${bgStatus};">
+                          <div style="height: 38px; display: flex; align-items: center; justify-content: center;">
+                            <span style="position: relative; top: -4px; color: ${txtStatus}; font-weight: 700; line-height: 1;">${labelStatus}</span>
                           </div>
                         </td>
                         <td style="padding: 0;">
-                          <div style="height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: flex-start; color: #334155; line-height: 1;">${d.keterangan || "—"}</div>
+                          <div style="height: 38px; padding: 0 12px; display: flex; align-items: center; justify-content: flex-start;">
+                            <span style="position: relative; top: -4px; color: #334155; line-height: 1;">${d.keterangan || "—"}</span>
+                          </div>
                         </td>
                       </tr>
                     `;
