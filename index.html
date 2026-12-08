@@ -11,6 +11,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f1f5f9; }
@@ -57,13 +58,13 @@
       <form id="loginForm" class="p-6 sm:p-7 space-y-4" onsubmit="handleLogin(event)">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Username</label>
-          <input type="text" id="loginUsername" inputmode="numeric" pattern="[0-9]*" autocomplete="username" required placeholder="Masukkan username angka..."
+          <input type="text" id="loginUsername" inputmode="numeric" pattern="[0-9]*" autocomplete="username" required placeholder="Masukkan username..."
             class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#146c38] focus:border-[#146c38] text-sm font-mono tracking-wider">
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Password</label>
           <div class="relative">
-            <input type="password" id="loginPassword" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" required placeholder="Masukkan password angka..."
+            <input type="password" id="loginPassword" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" required placeholder="Masukkan password..."
               class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#146c38] focus:border-[#146c38] text-sm font-mono tracking-wider">
             <button type="button" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan password"
               class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-[#146c38] focus:outline-none cursor-pointer transition">
@@ -87,8 +88,8 @@
           📲 Instal Aplikasi ke Layar HP
         </button>
 
-        <div class="pt-3 border-t border-slate-100 text-xs text-slate-400 text-center">
-          Sistem Informasi Kehadiran & Penilaian Siswa • MTs El-Syarief
+        <div class="pt-3 border-t border-slate-100 text-xs font-medium text-slate-600 text-center">
+          Sistem Informasi Kehadiran & Penilaian Siswa
         </div>
       </form>
     </div>
@@ -114,9 +115,25 @@
           <div id="userDisplayName" class="text-sm font-semibold leading-tight">Nama Pengguna</div>
           <div id="userDisplayRole" class="text-[11px] text-emerald-100 uppercase tracking-wider">Role</div>
         </div>
-        <button onclick="logout()" class="bg-[#0d4a26]/80 hover:bg-red-600 text-xs font-semibold px-3 py-2 rounded-lg border border-emerald-700/60 transition cursor-pointer">
-          Keluar
-        </button>
+        <div class="relative" id="userMenuWrapper">
+          <button type="button" onclick="toggleLogoutDropdown(event)" title="Menu Akun & Keluar"
+            class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm border border-emerald-200/80 hover:scale-105 active:scale-95 transition cursor-pointer">
+            <img src="./icon-192.png" alt="Logo ABDI LEN-MTs" class="w-full h-full object-contain">
+          </button>
+          <div id="logoutDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 text-slate-800">
+            <div class="px-3.5 py-2 border-b border-slate-100">
+              <div id="dropdownUserName" class="text-xs font-bold text-slate-800 truncate">Pengguna</div>
+              <div id="dropdownUserRole" class="text-[10px] font-semibold uppercase text-slate-400">Role</div>
+            </div>
+            <button type="button" onclick="logout()"
+              class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-red-600 hover:bg-red-50 flex items-center gap-2 transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span>Keluar</span>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -392,6 +409,83 @@
       }
     }
 
+    // =========================================================================
+    // MENU LOGOUT & TOMBOL KEMBALI SERAGAM + SINKRONISASI BACK BAWAAN HP
+    // =========================================================================
+    function toggleLogoutDropdown(e) {
+      if (e) e.stopPropagation();
+      const dd = document.getElementById("logoutDropdown");
+      if (dd) dd.classList.toggle("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("userMenuWrapper");
+      const dd = document.getElementById("logoutDropdown");
+      if (wrap && dd && !wrap.contains(e.target)) {
+        dd.classList.add("hidden");
+      }
+    });
+
+    function renderTombolKembaliKanan(onclickCode) {
+      return `
+        <div class="flex justify-end mb-2">
+          <button type="button" onclick="${onclickCode}"
+            class="bg-[#146c38] hover:bg-[#0f542b] text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-xs transition cursor-pointer">
+            Kembali
+          </button>
+        </div>
+      `;
+    }
+
+    let NAV_BACK_ACTION = null;
+    let LAST_BACK_EXIT_TIME = 0;
+
+    function pushAppHistoryState(viewKey, backFn = null) {
+      NAV_BACK_ACTION = backFn;
+      try {
+        window.history.pushState({ abdiLenView: viewKey }, "", window.location.href);
+      } catch (e) {}
+    }
+
+    window.addEventListener("popstate", () => {
+      if (!CURRENT_USER) return;
+
+      const dd = document.getElementById("logoutDropdown");
+      if (dd && !dd.classList.contains("hidden")) {
+        dd.classList.add("hidden");
+        pushAppHistoryState("keep");
+        return;
+      }
+
+      const openModalEl = Array.from(document.querySelectorAll('[id^="modal"]')).find(m => !m.classList.contains("hidden"));
+      if (openModalEl) {
+        openModalEl.classList.add("hidden");
+        pushAppHistoryState("keep");
+        return;
+      }
+
+      const sb = document.getElementById("sidebar");
+      if (sb && !sb.classList.contains("-translate-x-full") && window.innerWidth < 1024) {
+        toggleSidebar(false);
+        pushAppHistoryState("keep");
+        return;
+      }
+
+      if (typeof NAV_BACK_ACTION === "function") {
+        const fn = NAV_BACK_ACTION;
+        fn();
+        return;
+      }
+
+      const now = Date.now();
+      if (now - LAST_BACK_EXIT_TIME < 2500) {
+        return;
+      }
+      LAST_BACK_EXIT_TIME = now;
+      showToast("Tekan kembali sekali lagi untuk menutup aplikasi.");
+      pushAppHistoryState("root");
+    });
+
     let CURRENT_USER = null;
     let APP_CONFIG = {};
     let GURU_MENU = [];
@@ -493,7 +587,7 @@
     }
 
     // =========================================================================
-    // LOGIN & LOGOUT
+    // LOGIN, SESI & LOGOUT
     // =========================================================================
     function handleLogin(e) {
       e.preventDefault();
@@ -510,6 +604,9 @@
           }
           CURRENT_USER = res.user;
           APP_CONFIG = res.config;
+          try {
+            sessionStorage.setItem("ABDI_LEN_SESSION", JSON.stringify({ user: CURRENT_USER, config: APP_CONFIG }));
+          } catch (err) {}
           initAppShell();
         })
         .withFailureHandler(err => {
@@ -521,6 +618,9 @@
 
     function logout() {
       CURRENT_USER = null;
+      NAV_BACK_ACTION = null;
+      try { sessionStorage.removeItem("ABDI_LEN_SESSION"); } catch (err) {}
+      document.getElementById("logoutDropdown")?.classList.add("hidden");
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
       const pwdInput = document.getElementById("loginPassword");
@@ -540,6 +640,12 @@
       document.getElementById("sidebarSemesterBadge").innerText = `Semester ${APP_CONFIG.Semester_Aktif} ${APP_CONFIG.Tahun_Pelajaran}`;
       document.getElementById("userDisplayName").innerText = CURRENT_USER.nama;
       document.getElementById("userDisplayRole").innerText = CURRENT_USER.role;
+      const ddName = document.getElementById("dropdownUserName");
+      const ddRole = document.getElementById("dropdownUserRole");
+      if (ddName) ddName.innerText = CURRENT_USER.nama;
+      if (ddRole) ddRole.innerText = CURRENT_USER.role;
+
+      pushAppHistoryState("root", null);
 
       if (CURRENT_USER.role === "OPERATOR") {
         renderOperatorSidebar();
@@ -548,6 +654,20 @@
         loadGuruSidebarAndHome();
       }
     }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const saved = sessionStorage.getItem("ABDI_LEN_SESSION");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.user && parsed.config) {
+            CURRENT_USER = parsed.user;
+            APP_CONFIG = parsed.config;
+            initAppShell();
+          }
+        }
+      } catch (err) {}
+    });
 
     // =========================================================================
     // ANTARMUKA OPERATOR
@@ -571,6 +691,7 @@
     }
 
     function loadOperatorDashboard() {
+      NAV_BACK_ACTION = null;
       renderOperatorSidebar("dashboard");
       showLoading("Memuat dashboard...");
       google.script.run.withSuccessHandler(res => {
@@ -700,6 +821,7 @@
     }
 
     function loadManajemenKelas() {
+      pushAppHistoryState("op-kelas", () => loadOperatorDashboard());
       renderOperatorSidebar("kelas");
       showLoading("Memuat daftar kelas...");
       google.script.run.withSuccessHandler(res => {
@@ -800,6 +922,7 @@
     }
 
     function bukaKelolaSiswa(idKelas, namaKelas) {
+      pushAppHistoryState("op-siswa", () => loadManajemenKelas());
       ACTIVE_KELAS_OP = { idKelas, namaKelas };
       EXCEL_PREVIEW_DATA = [];
       showLoading("Memuat data siswa...");
@@ -812,9 +935,7 @@
 
         document.getElementById("mainContent").innerHTML = `
           <div class="mb-5">
-            <button onclick="loadManajemenKelas()" class="text-xs font-bold text-[#146c38] hover:underline mb-2 inline-block cursor-pointer">
-              ← Kembali ke Daftar Kelas
-            </button>
+            ${renderTombolKembaliKanan("loadManajemenKelas()")}
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-2xl font-bold text-slate-800">Manajemen Siswa — Kelas ${namaKelas}</h2>
@@ -982,8 +1103,9 @@
       }).hapusSiswaBersih(idSiswa);
     }
 
-    // MANAJEMEN GURU (NAMA GURU TETAP 1 BARIS WHITESPACE-NOWRAP & DOWNLOAD JPG)
+    // MANAJEMEN GURU
     function loadManajemenGuru() {
+      pushAppHistoryState("op-guru", () => loadOperatorDashboard());
       renderOperatorSidebar("guru");
       showLoading("Memuat daftar guru...");
       google.script.run.withSuccessHandler(res => {
@@ -1187,6 +1309,7 @@
 
     // MANAJEMEN MAPEL
     function loadManajemenMapel() {
+      pushAppHistoryState("op-mapel", () => loadOperatorDashboard());
       renderOperatorSidebar("mapel");
       showLoading("Memuat daftar mata pelajaran...");
       google.script.run.withSuccessHandler(res => {
@@ -1280,9 +1403,10 @@
     }
 
     // =========================================================================
-    // PEMBAGIAN TUGAS GURU (ANTI-DOBEL PENUGASAN + KARTU LIPAT PER GURU + FILTER)
+    // PEMBAGIAN TUGAS GURU
     // =========================================================================
     function loadPembagianTugas() {
+      pushAppHistoryState("op-tugas", () => loadOperatorDashboard());
       renderOperatorSidebar("tugas");
       showLoading("Memuat data penugasan...");
       google.script.run.withSuccessHandler(res => {
@@ -1301,7 +1425,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- FORM PEMBAGIAN TUGAS -->
             <div class="lg:col-span-6 bg-white p-5 sm:p-6 rounded-2xl shadow-xs border border-slate-200/70 space-y-5">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">1. Pilih Guru</label>
@@ -1363,7 +1486,6 @@
               </button>
             </div>
 
-            <!-- DAFTAR PENUGASAN AKTIF (KARTU LIPAT PER GURU + FILTER + 2 LAPIS HAPUS) -->
             <div class="lg:col-span-6 bg-white p-5 sm:p-6 rounded-2xl shadow-xs border border-slate-200/70">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h3 class="text-base font-bold text-slate-800">
@@ -1640,7 +1762,7 @@
     }
 
     // =========================================================================
-    // ANTARMUKA GURU (NAMA SISWA WRAP NORMAL AGAR KOLOM ABSEN & NILAI TERLIHAT PENUH)
+    // ANTARMUKA GURU
     // =========================================================================
     function loadGuruSidebarAndHome() {
       showLoading("Memuat jadwal mengajar...");
@@ -1707,6 +1829,7 @@
     }
 
     function renderGuruHome() {
+      NAV_BACK_ACTION = null;
       document.querySelectorAll(".nav-kelas-btn").forEach(b => b.classList.remove("bg-[#146c38]", "text-white"));
 
       const tableRows = GURU_MENU.length === 0
@@ -1768,6 +1891,7 @@
 
     function bukaHalamanKelas(idTugas, idKelas, namaKelas, namaMapel) {
       ACTIVE_TUGAS = { idTugas, idKelas, namaKelas, namaMapel };
+      pushAppHistoryState("guru-kelas", () => renderGuruHome());
 
       document.querySelectorAll(".nav-kelas-btn").forEach(b => b.classList.remove("bg-[#146c38]", "text-white"));
       const activeBtn = document.getElementById(`nav_tugas_${idTugas}`);
@@ -1775,6 +1899,7 @@
 
       document.getElementById("mainContent").innerHTML = `
         <div class="mb-6">
+          ${renderTombolKembaliKanan("renderGuruHome()")}
           <div class="text-xs font-bold text-[#146c38] uppercase tracking-wider">${namaMapel} / ${namaKelas}</div>
           <h2 class="text-2xl font-bold text-slate-800 mt-0.5">Kelas ${namaKelas}</h2>
           <p class="text-sm text-slate-500">Mata Pelajaran: <b>${namaMapel}</b></p>
@@ -1801,7 +1926,7 @@
             <p class="text-sm text-slate-500 mt-1">Lihat akumulasi kehadiran (H, I, S, A) dan seluruh riwayat pertemuan kelas.</p>
           </div>
 
-          <div onclick="bukaHalamanNilai('input', 'UH 1')"
+          <div onclick="bukaHalamanNilai('input', null)"
             class="bg-white p-6 rounded-2xl shadow-xs border-2 border-transparent hover:border-teal-600 transition cursor-pointer group">
             <div class="w-12 h-12 rounded-xl bg-teal-600 text-white flex items-center justify-center text-xl mb-4 group-hover:scale-105 transition">
               📝
@@ -1826,12 +1951,13 @@
     }
 
     // =========================================================================
-    // FORM ISI ABSENSI (NAMA SISWA WRAP NORMAL AGAR KOLOM H, I, S LANGSUNG TERLIHAT)
+    // FORM ISI ABSENSI
     // =========================================================================
     function bukaFormIsiAbsen(editData = null) {
-      const { idTugas } = ACTIVE_TUGAS;
+      const { idTugas, idKelas, namaKelas, namaMapel } = ACTIVE_TUGAS;
 
       if (editData) {
+        pushAppHistoryState("guru-edit-absen", () => bukaDetailPertemuan(editData.pertemuan.idPertemuan));
         const sortedEdit = urutkanSiswaAbjad(editData.daftarHadir, "namaSiswa");
         const laki = sortedEdit.filter(d => String(d.jk).toUpperCase() === "L").length;
         const peremp = sortedEdit.filter(d => String(d.jk).toUpperCase() === "P").length;
@@ -1852,6 +1978,7 @@
         return;
       }
 
+      pushAppHistoryState("guru-isi-absen", () => bukaHalamanKelas(idTugas, idKelas, namaKelas, namaMapel));
       showLoading("Menyiapkan daftar siswa...");
       google.script.run.withSuccessHandler(res => {
         hideLoading();
@@ -1880,13 +2007,13 @@
 
     function renderFormAbsenUI(idPertemuan, tanggal, pertemuanKe, materi, listSiswa, statSiswa) {
       const { idTugas, idKelas, namaKelas, namaMapel } = ACTIVE_TUGAS;
+      const aksiKembali = idPertemuan
+        ? `bukaDetailPertemuan('${idPertemuan}')`
+        : `bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')`;
 
       document.getElementById("mainContent").innerHTML = `
         <div class="mb-4 px-1">
-          <button onclick="bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')"
-            class="text-xs font-bold text-[#146c38] hover:underline mb-2 inline-block cursor-pointer">
-            ← Kembali ke Menu Kelas ${namaKelas}
-          </button>
+          ${renderTombolKembaliKanan(aksiKembali)}
           <div class="text-xs font-bold text-slate-400 uppercase">${namaMapel} / ${namaKelas} / ${idPertemuan ? 'Edit Absen' : 'Isi Absen'}</div>
           <h2 class="text-2xl font-bold text-slate-800 leading-tight mt-0.5">
             ${idPertemuan ? 'Edit Absensi Siswa' : 'Absensi Siswa'}
@@ -2104,10 +2231,11 @@
     }
 
     // =========================================================================
-    // REKAP & RIWAYAT ABSENSI
+    // REKAP & RIWAYAT ABSENSI + KIRIM PDF KE WHATSAPP
     // =========================================================================
     function bukaHalamanRekap(filterBulan = "ALL", activeTab = "jumlah") {
       const { idTugas, idKelas, namaKelas, namaMapel } = ACTIVE_TUGAS;
+      pushAppHistoryState("guru-rekap-absen", () => bukaHalamanKelas(idTugas, idKelas, namaKelas, namaMapel));
       showLoading("Memuat rekap absensi...");
 
       google.script.run.withSuccessHandler(res => {
@@ -2134,10 +2262,7 @@
 
         document.getElementById("mainContent").innerHTML = `
           <div class="no-print mb-5 px-1">
-            <button onclick="bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')"
-              class="text-xs font-bold text-[#146c38] hover:underline mb-2 inline-block cursor-pointer">
-              ← Kembali ke Menu Kelas ${namaKelas}
-            </button>
+            ${renderTombolKembaliKanan(`bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')`)}
             <div class="text-xs font-bold text-slate-400 uppercase">${namaMapel} / ${namaKelas} / Rekap Absensi</div>
             <h2 class="text-2xl font-bold text-slate-800">Rekap Absensi Siswa</h2>
             <p class="text-sm text-slate-500">${namaMapel} — Kelas ${namaKelas} • Semester ${res.info.semesterAktif} ${res.info.tahunPelajaran}</p>
@@ -2167,8 +2292,8 @@
                 <button onclick="downloadRekapAbsensiJPG('${namaMapel}', '${namaKelas}', '${filterBulan}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">
                   📸 Download JPG
                 </button>
-                <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">
-                  🖨️ Cetak PDF
+                <button onclick="kirimRekapAbsensiPDFWhatsApp('${namaMapel}', '${namaKelas}', '${filterBulan}')" class="bg-[#146c38] hover:bg-[#0f542b] text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+                  📤 Kirim PDF ke WA
                 </button>
               </div>
             </div>
@@ -2223,7 +2348,7 @@
             </div>
             <div class="mt-3 text-xs text-slate-500">Keterangan: <b>JP</b> = Jumlah Pertemuan yang diikuti siswa • <b>H</b> = Hadir • <b>I</b> = Izin • <b>S</b> = Sakit • <b>A</b> = Alpa</div>
 
-            <!-- KANVAS TERSEMBUNYI UNTUK DOWNLOAD JPG REKAP ABSENSI -->
+            <!-- KANVAS TERSEMBUNYI UNTUK DOWNLOAD JPG & RAKIT PDF REKAP ABSENSI -->
             <div style="position: fixed; left: -9999px; top: 0;">
               <div id="jpgRekapAbsenCanvas" style="width: 780px; background: #ffffff; padding: 32px; font-family: Arial, Helvetica, sans-serif; color: #0f172a;">
                 <div style="border-bottom: 2.5px solid #146c38; padding-bottom: 14px; margin-bottom: 18px;">
@@ -2380,8 +2505,65 @@
       });
     }
 
+    async function kirimRekapAbsensiPDFWhatsApp(namaMapel, namaKelas, filterBulan) {
+      const target = document.getElementById("jpgRekapAbsenCanvas");
+      if (!target) return;
+      showLoading("Menyiapkan dokumen PDF untuk WhatsApp...");
+
+      try {
+        const canvas = await html2canvas(target, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+        const imgData = canvas.toDataURL("image/jpeg", 0.95);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const margin = 10;
+        const imgWidth = pageWidth - margin * 2;
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+        let heightLeft = imgHeight;
+        let position = margin;
+
+        pdf.addImage(imgData, "JPEG", margin, position, imgWidth, imgHeight);
+        heightLeft -= (pageHeight - margin * 2);
+
+        while (heightLeft > 0) {
+          position = heightLeft - imgHeight + margin;
+          pdf.addPage();
+          pdf.addImage(imgData, "JPEG", margin, position, imgWidth, imgHeight);
+          heightLeft -= (pageHeight - margin * 2);
+        }
+
+        const safeMapel = String(namaMapel).replace(/[^a-zA-Z0-9]/g, "_");
+        const safeKelas = String(namaKelas).replace(/[^a-zA-Z0-9]/g, "_");
+        const fileName = `Rekap_Absensi_${safeKelas}_${safeMapel}_${filterBulan}.pdf`;
+        const pdfBlob = pdf.output("blob");
+        const pdfFile = new File([pdfBlob], fileName, { type: "application/pdf" });
+
+        hideLoading();
+
+        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({
+            files: [pdfFile],
+            title: `Rekap Absensi ${namaKelas} - ${namaMapel}`,
+            text: `Rekap Absensi Siswa ${namaMapel} Kelas ${namaKelas} — MTs El-Syarief`
+          });
+          showToast("Dokumen PDF siap dikirim!");
+        } else {
+          pdf.save(fileName);
+          showToast("File PDF diunduh! Silakan lampirkan langsung di WhatsApp.");
+        }
+      } catch (err) {
+        hideLoading();
+        if (err && err.name === "AbortError") return;
+        showToast("Gagal menyiapkan PDF: " + (err.message || err), true);
+      }
+    }
+
     // DETAIL PERTEMUAN + DOWNLOAD FOTO JPG
     function bukaDetailPertemuan(idPertemuan) {
+      pushAppHistoryState("guru-detail-pertemuan", () => bukaHalamanRekap("ALL", "riwayat"));
       showLoading("Memuat detail pertemuan...");
       google.script.run.withSuccessHandler(res => {
         hideLoading();
@@ -2400,10 +2582,7 @@
 
         document.getElementById("mainContent").innerHTML = `
           <div class="mb-5 px-1">
-            <button onclick="bukaHalamanRekap('ALL', 'riwayat')"
-              class="text-xs font-bold text-[#146c38] hover:underline mb-2 inline-block cursor-pointer">
-              ← Kembali ke Riwayat Pertemuan
-            </button>
+            ${renderTombolKembaliKanan("bukaHalamanRekap('ALL', 'riwayat')")}
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 class="text-2xl font-bold text-slate-800">Detail Pertemuan</h2>
@@ -2582,97 +2761,189 @@
     }
 
     // =========================================================================
-    // FITUR DAFTAR NILAI / ULANGAN (NAMA SISWA WRAP NORMAL AGAR KOLOM NILAI PENUH)
+    // FITUR DAFTAR NILAI / ULANGAN (AUTO-FILTER JENIS PENILAIAN + VALIDASI + TAB VERTIKAL)
     // =========================================================================
-    function bukaHalamanNilai(activeTab = "input", jenisPenilaian = "UH 1") {
+    function bukaHalamanNilai(activeTab = "input", jenisPenilaian = null) {
       if (activeTab === "rekap") {
         muatTabRekapNilai();
       } else {
-        muatTabInputNilai(jenisPenilaian);
+        muatTabInputNilai(jenisPenilaian, false);
       }
     }
 
-    function muatTabInputNilai(jenisPenilaian = "UH 1") {
+    function handleKeydownInputNilai(e, idx) {
+      if (e.key === "Enter" || (e.key === "Tab" && !e.shiftKey)) {
+        const inputs = Array.from(document.querySelectorAll(".nilai-input"));
+        if (idx < inputs.length - 1) {
+          e.preventDefault();
+          inputs[idx + 1].focus();
+          inputs[idx + 1].select?.();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          inputs[idx].blur();
+        }
+      }
+    }
+
+    function muatTabInputNilai(jenisPenilaian = null, isEditMode = false) {
       const { idTugas, idKelas, namaKelas, namaMapel } = ACTIVE_TUGAS;
       const jenisOpsi = ["UH 1", "UH 2", "UH 3", "UH 4", "UH 5", "UH 6", "UH 7", "UH 8", "PTS", "PAS/PAT"];
 
+      pushAppHistoryState(isEditMode ? "guru-edit-nilai" : "guru-input-nilai", () =>
+        isEditMode ? muatTabRekapNilai() : bukaHalamanKelas(idTugas, idKelas, namaKelas, namaMapel)
+      );
+
       showLoading("Memuat form daftar nilai...");
-      google.script.run.withSuccessHandler(res => {
-        hideLoading();
-        if (!res.success) return showToast(res.message, true);
 
-        const listSiswa = urutkanSiswaAbjad(res.siswa, "Nama_Siswa");
-        const info = res.info;
+      if (isEditMode && jenisPenilaian) {
+        google.script.run.withSuccessHandler(res => {
+          hideLoading();
+          if (!res.success) return showToast(res.message, true);
+          renderFormInputNilaiUI(jenisPenilaian, [jenisPenilaian], res, true);
+        }).getFormNilai(idTugas, jenisPenilaian);
+        return;
+      }
 
-        document.getElementById("mainContent").innerHTML = `
-          <div class="mb-4 px-1">
-            <button onclick="bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')"
-              class="text-xs font-bold text-[#146c38] hover:underline mb-2 inline-block cursor-pointer">
-              ← Kembali ke Menu Kelas ${namaKelas}
-            </button>
-            <div class="text-xs font-bold text-slate-400 uppercase">${namaMapel} / ${namaKelas} / Penilaian</div>
-            <h2 class="text-2xl font-bold text-slate-800 leading-tight mt-0.5">Daftar Nilai / Ulangan</h2>
-            <p class="text-sm text-slate-500">${namaMapel} — Kelas ${namaKelas} • Semester ${APP_CONFIG.Semester_Aktif} ${APP_CONFIG.Tahun_Pelajaran}</p>
+      google.script.run.withSuccessHandler(rekapRes => {
+        if (!rekapRes.success) {
+          hideLoading();
+          return showToast(rekapRes.message, true);
+        }
+
+        const sudahAdaSet = new Set((rekapRes.riwayatPenilaian || []).map(r => r.jenisPenilaian));
+        const opsiTersisa = jenisOpsi.filter(j => !sudahAdaSet.has(j));
+
+        if (opsiTersisa.length === 0) {
+          hideLoading();
+          document.getElementById("mainContent").innerHTML = `
+            <div class="mb-4 px-1">
+              ${renderTombolKembaliKanan(`bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')`)}
+              <div class="text-xs font-bold text-slate-400 uppercase">${namaMapel} / ${namaKelas} / Penilaian</div>
+              <h2 class="text-2xl font-bold text-slate-800 leading-tight mt-0.5">Daftar Nilai / Ulangan</h2>
+              <p class="text-sm text-slate-500">${namaMapel} — Kelas ${namaKelas} • Semester ${APP_CONFIG.Semester_Aktif} ${APP_CONFIG.Tahun_Pelajaran}</p>
+            </div>
+
+            <div class="flex gap-2 border-b border-slate-200 mb-5">
+              <button onclick="muatTabInputNilai(null, false)"
+                class="px-4 py-2.5 text-sm font-bold border-b-2 border-[#146c38] text-[#146c38] transition cursor-pointer">
+                Input Nilai
+              </button>
+              <button onclick="muatTabRekapNilai()"
+                class="px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition cursor-pointer">
+                Rekap Nilai (${sudahAdaSet.size})
+              </button>
+            </div>
+
+            <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-xs border border-slate-200/70 text-center space-y-3">
+              <div class="text-3xl">🎉</div>
+              <h3 class="text-lg font-bold text-slate-800">Seluruh Penilaian Semester Ini Sudah Diinput</h3>
+              <p class="text-sm text-slate-500 max-w-md mx-auto">
+                Semua jenis penilaian (UH 1 s/d UH 8, PTS, dan PAS/PAT) sudah tersimpan. Silakan buka tab <b>Rekap Nilai</b> jika ingin melihat atau mengedit nilai yang sudah ada.
+              </p>
+              <div class="pt-2">
+                <button onclick="muatTabRekapNilai()"
+                  class="bg-[#146c38] hover:bg-[#0f542b] text-white text-sm font-semibold px-5 py-2.5 rounded-xl cursor-pointer">
+                  Buka Rekap Nilai →
+                </button>
+              </div>
+            </div>
+          `;
+          scrollKeAtas();
+          return;
+        }
+
+        const targetJenis = (jenisPenilaian && opsiTersisa.includes(jenisPenilaian))
+          ? jenisPenilaian
+          : opsiTersisa[0];
+
+        google.script.run.withSuccessHandler(res => {
+          hideLoading();
+          if (!res.success) return showToast(res.message, true);
+          renderFormInputNilaiUI(targetJenis, opsiTersisa, res, false);
+        }).getFormNilai(idTugas, targetJenis);
+      }).getRekapDanRiwayatNilai(idTugas);
+    }
+
+    function renderFormInputNilaiUI(jenisPenilaian, daftarOpsiDropdown, res, isEditMode) {
+      const { idTugas, idKelas, namaKelas, namaMapel } = ACTIVE_TUGAS;
+      const listSiswa = urutkanSiswaAbjad(res.siswa, "Nama_Siswa");
+      const info = res.info;
+      const totalSiswaCount = listSiswa.length;
+      const aksiKembali = isEditMode
+        ? "muatTabRekapNilai()"
+        : `bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')`;
+
+      document.getElementById("mainContent").innerHTML = `
+        <div class="mb-4 px-1">
+          ${renderTombolKembaliKanan(aksiKembali)}
+          <div class="text-xs font-bold text-slate-400 uppercase">${namaMapel} / ${namaKelas} / Penilaian</div>
+          <h2 class="text-2xl font-bold text-slate-800 leading-tight mt-0.5">Daftar Nilai / Ulangan</h2>
+          <p class="text-sm text-slate-500">${namaMapel} — Kelas ${namaKelas} • Semester ${APP_CONFIG.Semester_Aktif} ${APP_CONFIG.Tahun_Pelajaran}</p>
+        </div>
+
+        <div class="flex gap-2 border-b border-slate-200 mb-5">
+          <button onclick="muatTabInputNilai(null, false)"
+            class="px-4 py-2.5 text-sm font-bold border-b-2 border-[#146c38] text-[#146c38] transition cursor-pointer">
+            Input Nilai
+          </button>
+          <button onclick="muatTabRekapNilai()"
+            class="px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition cursor-pointer">
+            Rekap Nilai (${info.totalPenilaianTersimpan})
+          </button>
+        </div>
+
+        <div class="bg-white p-3.5 sm:p-6 rounded-2xl shadow-xs border border-slate-200/70 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            ${isEditMode ? `
+              <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">
+                ✏️ Edit Nilai Tersimpan (${jenisPenilaian})
+              </span>
+            ` : ''}
+            <span class="inline-flex items-center gap-1.5 bg-slate-200/80 text-slate-800 text-xs font-bold px-3 py-1 rounded-full">
+              👥 Jumlah Siswa: ${info.jumlahSiswa} (L: ${info.laki} | P: ${info.perempuan})
+            </span>
           </div>
 
-          <div class="flex gap-2 border-b border-slate-200 mb-5">
-            <button onclick="muatTabInputNilai('${jenisPenilaian}')"
-              class="px-4 py-2.5 text-sm font-bold border-b-2 border-[#146c38] text-[#146c38] transition cursor-pointer">
-              Input Nilai
-            </button>
-            <button onclick="muatTabRekapNilai()"
-              class="px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition cursor-pointer">
-              Rekap Nilai (${info.totalPenilaianTersimpan})
-            </button>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Jenis Penilaian <span class="text-red-500">*</span></label>
+              <select id="nilaiJenis" ${isEditMode ? 'disabled' : 'onchange="muatTabInputNilai(this.value, false)"'}
+                class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold text-[#146c38] bg-white disabled:bg-slate-100">
+                ${daftarOpsiDropdown.map(j => `<option value="${j}" ${j === jenisPenilaian ? 'selected' : ''}>${j}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Tanggal Penilaian</label>
+              <input type="date" id="nilaiTanggal" value="${info.tanggalHariIni}" class="w-full px-3.5 py-2.5 border rounded-xl text-sm font-semibold">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Materi / Kompetensi Dasar</label>
+              <input type="text" id="nilaiMateri" value="${isEditMode ? (info.materi || '') : ''}" placeholder="Contoh: Bab 2 — Fi'il Mudhari' (opsional)..."
+                class="w-full px-3.5 py-2.5 border rounded-xl text-sm">
+            </div>
           </div>
 
-          <div class="bg-white p-3.5 sm:p-6 rounded-2xl shadow-xs border border-slate-200/70 space-y-4">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-[#146c38] text-xs font-bold px-3 py-1 rounded-full">
-                📝 ${info.idNilai ? 'Edit Nilai Tersimpan (' + jenisPenilaian + ')' : 'Input Baru (' + jenisPenilaian + ')'}
-              </span>
-              <span class="inline-flex items-center gap-1.5 bg-slate-200/80 text-slate-800 text-xs font-bold px-3 py-1 rounded-full">
-                👥 Jumlah Siswa: ${info.jumlahSiswa} (L: ${info.laki} | P: ${info.perempuan})
-              </span>
-            </div>
+          <div class="sm:hidden text-[11px] text-slate-400 font-medium flex items-center justify-end gap-1">
+            <span>Geser tabel ke kanan untuk kolom Keterangan →</span>
+          </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Jenis Penilaian <span class="text-red-500">*</span></label>
-                <select id="nilaiJenis" onchange="muatTabInputNilai(this.value)"
-                  class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold text-[#146c38] bg-white">
-                  ${jenisOpsi.map(j => `<option value="${j}" ${j === jenisPenilaian ? 'selected' : ''}>${j}</option>`).join("")}
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Tanggal Penilaian</label>
-                <input type="date" id="nilaiTanggal" value="${info.tanggalHariIni}" class="w-full px-3.5 py-2.5 border rounded-xl text-sm font-semibold">
-              </div>
-              <div class="md:col-span-2">
-                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Materi / Kompetensi Dasar</label>
-                <input type="text" id="nilaiMateri" value="${info.materi || ''}" placeholder="Contoh: Bab 2 — Fi'il Mudhari' (opsional)..."
-                  class="w-full px-3.5 py-2.5 border rounded-xl text-sm">
-              </div>
-            </div>
-
-            <div class="sm:hidden text-[11px] text-slate-400 font-medium flex items-center justify-end gap-1">
-              <span>Geser tabel ke kanan untuk kolom Keterangan →</span>
-            </div>
-
-            <div class="-mx-1 sm:mx-0 overflow-x-auto border border-slate-200 rounded-xl">
-              <table class="w-full text-sm text-left">
-                <thead class="text-white text-xs uppercase">
-                  <tr>
-                    <th class="px-2.5 py-3 w-11 text-center bg-slate-800">NO</th>
-                    <th class="px-3 py-3 min-w-[135px] bg-slate-800">NAMA SISWA</th>
-                    <th class="px-2 py-3 w-12 text-center bg-slate-700">L/P</th>
-                    <th class="px-2.5 py-3 w-24 text-center bg-[#146c38]">NILAI</th>
-                    <th class="px-3 py-3 min-w-[155px] bg-slate-800">KETERANGAN</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-200">
-                  ${listSiswa.map((s, idx) => `
-                    <tr class="hover:bg-slate-50 siswa-nilai-row" data-idsiswa="${s.ID_Siswa}">
+          <div class="-mx-1 sm:mx-0 overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-sm text-left">
+              <thead class="text-white text-xs uppercase">
+                <tr>
+                  <th class="px-2.5 py-3 w-11 text-center bg-slate-800">NO</th>
+                  <th class="px-3 py-3 min-w-[135px] bg-slate-800">NAMA SISWA</th>
+                  <th class="px-2 py-3 w-12 text-center bg-slate-700">L/P</th>
+                  <th class="px-2.5 py-3 w-24 text-center bg-[#146c38]">NILAI</th>
+                  <th class="px-3 py-3 min-w-[155px] bg-slate-800">KETERANGAN</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${listSiswa.map((s, idx) => {
+                  const valNilai = isEditMode && s.nilai !== '' && s.nilai !== null && s.nilai !== undefined ? s.nilai : '';
+                  const valKet = isEditMode ? (s.keterangan || '') : '';
+                  return `
+                    <tr class="hover:bg-slate-50 siswa-nilai-row" data-idsiswa="${s.ID_Siswa}" data-namasiswa="${escapeHtml(s.Nama_Siswa)}">
                       <td class="px-2.5 py-3 text-center text-slate-500 font-medium">${idx + 1}</td>
                       <td class="px-3 py-3 font-semibold text-slate-800 leading-snug">${s.Nama_Siswa}</td>
                       <td class="px-2 py-3 text-center">
@@ -2680,30 +2951,37 @@
                       </td>
                       <td class="px-2 py-2 text-center bg-emerald-50/40">
                         <input type="number" inputmode="numeric" min="0" max="100" step="0.1"
-                          value="${s.nilai !== '' && s.nilai !== null && s.nilai !== undefined ? s.nilai : ''}"
+                          tabindex="${idx + 1}"
+                          enterkeyhint="${idx === totalSiswaCount - 1 ? 'done' : 'next'}"
+                          onkeydown="handleKeydownInputNilai(event, ${idx})"
+                          oninput="this.closest('tr').classList.remove('row-belum-absen')"
+                          value="${valNilai}"
                           placeholder="0-100"
                           class="nilai-input w-20 px-2 py-1.5 text-center font-bold border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#146c38] bg-white">
                       </td>
                       <td class="px-2.5 py-2">
-                        <input type="text" value="${s.keterangan || ''}" placeholder="Susulan / Izin / Ket..."
+                        <input type="text"
+                          tabindex="-1"
+                          oninput="this.closest('tr').classList.remove('row-belum-absen'); this.classList.remove('border-red-500', 'bg-red-50')"
+                          value="${valKet}" placeholder="Ket (wajib jika 0)..."
                           class="nilai-ket-input w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-[#146c38]">
                       </td>
                     </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-
-            <div class="flex justify-end pt-2">
-              <button onclick="simpanFormNilai()"
-                class="w-full sm:w-auto bg-[#146c38] hover:bg-[#0f542b] text-white font-semibold px-6 py-3 rounded-xl shadow-md cursor-pointer">
-                💾 Simpan Daftar Nilai
-              </button>
-            </div>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
           </div>
-        `;
-        scrollKeAtas();
-      }).getFormNilai(idTugas, jenisPenilaian);
+
+          <div class="flex justify-end pt-2">
+            <button onclick="simpanFormNilai()"
+              class="w-full sm:w-auto bg-[#146c38] hover:bg-[#0f542b] text-white font-semibold px-6 py-3 rounded-xl shadow-md cursor-pointer">
+              💾 Simpan Daftar Nilai
+            </button>
+          </div>
+        </div>
+      `;
+      scrollKeAtas();
     }
 
     function simpanFormNilai() {
@@ -2714,24 +2992,60 @@
       if (!tanggal) return showToast("Tanggal penilaian wajib diisi.", true);
 
       const daftarNilai = [];
+      const kosongList = [];
+      const nolTanpaKetList = [];
       let adaNilaiInvalid = false;
 
       document.querySelectorAll(".siswa-nilai-row").forEach(row => {
-        const idSiswa = row.getAttribute("data-idsiswa");
-        const rawNilai = row.querySelector(".nilai-input").value.trim();
-        const keterangan = row.querySelector(".nilai-ket-input").value.trim();
+        row.classList.remove("row-belum-absen");
+        const inputNilai = row.querySelector(".nilai-input");
+        const inputKet = row.querySelector(".nilai-ket-input");
+        inputKet.classList.remove("border-red-500", "bg-red-50");
 
-        if (rawNilai !== "") {
-          const num = Number(rawNilai);
-          if (isNaN(num) || num < 0 || num > 100) {
-            adaNilaiInvalid = true;
-          }
+        const idSiswa = row.getAttribute("data-idsiswa");
+        const namaSiswa = row.getAttribute("data-namasiswa");
+        const rawNilai = inputNilai.value.trim();
+        const keterangan = inputKet.value.trim();
+
+        if (rawNilai === "") {
+          kosongList.push({ row, inputNilai, namaSiswa });
+          return;
         }
+
+        const num = Number(rawNilai);
+        if (isNaN(num) || num < 0 || num > 100) {
+          adaNilaiInvalid = true;
+          row.classList.add("row-belum-absen");
+          return;
+        }
+
+        if (num === 0 && keterangan === "") {
+          nolTanpaKetList.push({ row, inputKet, namaSiswa });
+          return;
+        }
+
         daftarNilai.push({ idSiswa, nilai: rawNilai, keterangan });
       });
 
+      if (kosongList.length > 0) {
+        kosongList.forEach(item => item.row.classList.add("row-belum-absen"));
+        kosongList[0].row.scrollIntoView({ behavior: "smooth", block: "center" });
+        kosongList[0].inputNilai.focus();
+        return showToast(`Nilai "${kosongList[0].namaSiswa}" masih kosong! Isi minimal 0 jika belum ada nilai.`, true);
+      }
+
       if (adaNilaiInvalid) {
         return showToast("Nilai harus berada di rentang 0 sampai 100.", true);
+      }
+
+      if (nolTanpaKetList.length > 0) {
+        nolTanpaKetList.forEach(item => {
+          item.row.classList.add("row-belum-absen");
+          item.inputKet.classList.add("border-red-500", "bg-red-50");
+        });
+        nolTanpaKetList[0].row.scrollIntoView({ behavior: "smooth", block: "center" });
+        nolTanpaKetList[0].inputKet.focus();
+        return showToast(`"${nolTanpaKetList[0].namaSiswa}" bernilai 0 — wajib isi kolom Keterangan!`, true);
       }
 
       showLoading(`Menyimpan daftar nilai ${jenisPenilaian}...`);
@@ -2752,6 +3066,7 @@
 
     function muatTabRekapNilai() {
       const { idTugas, idKelas, namaKelas, namaMapel } = ACTIVE_TUGAS;
+      pushAppHistoryState("guru-rekap-nilai", () => bukaHalamanKelas(idTugas, idKelas, namaKelas, namaMapel));
       showLoading("Memuat rekap nilai & perhitungan akhir...");
 
       google.script.run.withSuccessHandler(res => {
@@ -2765,17 +3080,14 @@
 
         document.getElementById("mainContent").innerHTML = `
           <div class="mb-4 px-1">
-            <button onclick="bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')"
-              class="text-xs font-bold text-[#146c38] hover:underline mb-2 inline-block cursor-pointer">
-              ← Kembali ke Menu Kelas ${namaKelas}
-            </button>
+            ${renderTombolKembaliKanan(`bukaHalamanKelas('${idTugas}', '${idKelas}', '${namaKelas}', '${namaMapel}')`)}
             <div class="text-xs font-bold text-slate-400 uppercase">${namaMapel} / ${namaKelas} / Penilaian</div>
             <h2 class="text-2xl font-bold text-slate-800 leading-tight mt-0.5">Rekap Nilai & Nilai Akhir</h2>
             <p class="text-sm text-slate-500">${namaMapel} — Kelas ${namaKelas} • Semester ${res.info.semesterAktif} ${res.info.tahunPelajaran}</p>
           </div>
 
           <div class="flex gap-2 border-b border-slate-200 mb-5">
-            <button onclick="muatTabInputNilai('UH 1')"
+            <button onclick="muatTabInputNilai(null, false)"
               class="px-4 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition cursor-pointer">
               Input Nilai
             </button>
@@ -2946,7 +3258,7 @@
                   <div class="text-xs text-slate-500 mt-1">Materi: <b>${p.materi}</b> • Dinilai: <b>${p.jumlahDinilai}/${p.totalSiswa} siswa</b></div>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button onclick="muatTabInputNilai('${p.jenisPenilaian}')"
+                  <button onclick="muatTabInputNilai('${p.jenisPenilaian}', true)"
                     class="bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
                     ✏️ Edit Nilai
                   </button>
