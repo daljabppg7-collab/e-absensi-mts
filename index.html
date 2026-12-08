@@ -1380,15 +1380,15 @@
         ? `<tr><td colspan="3" class="p-6 text-center text-slate-400 text-sm">Belum ada pembagian kelas mengajar dari Operator.</td></tr>`
         : GURU_MENU.map((m, idx) => `
             <tr class="hover:bg-slate-50/70 align-top">
-              <td class="px-3.5 py-3.5 text-center font-semibold text-slate-500">${idx + 1}</td>
-              <td class="px-3.5 py-3.5 font-bold text-slate-800">${m.namaMapel}</td>
-              <td class="px-3.5 py-3.5">
-                <div class="space-y-1.5">
+              <td class="px-3 py-3.5 text-center font-semibold text-slate-500 w-10">${idx + 1}</td>
+              <td class="px-3 py-3.5 font-bold text-slate-800">${m.namaMapel}</td>
+              <td class="px-3 py-3.5">
+                <div class="space-y-2">
                   ${m.kelas.map(k => `
                     <div onclick="bukaHalamanKelas('${k.idTugas}', '${k.idKelas}', '${k.namaKelas}', '${m.namaMapel}')"
-                      class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 border border-emerald-200/70 cursor-pointer transition">
-                      <span class="font-bold text-xs text-[#146c38]">${k.namaKelas}</span>
-                      <span class="text-xs text-slate-600 font-medium">${k.jumlahSiswa ?? 0} Siswa (L: ${k.laki ?? 0} | P: ${k.perempuan ?? 0})</span>
+                      class="flex flex-col px-3.5 py-2.5 rounded-xl bg-emerald-50/70 hover:bg-emerald-100 border border-emerald-200/70 cursor-pointer transition">
+                      <span class="font-extrabold text-sm text-[#146c38] leading-tight">${k.namaKelas}</span>
+                      <span class="text-xs text-slate-600 font-medium mt-0.5">${k.jumlahSiswa ?? 0} Siswa (L: ${k.laki ?? 0} | P: ${k.perempuan ?? 0})</span>
                     </div>
                   `).join("")}
                 </div>
@@ -1409,7 +1409,7 @@
           </div>
 
           <div class="bg-white rounded-2xl shadow-xs border border-slate-200/70 overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div class="px-4 sm:px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
               <h3 class="text-base font-bold text-slate-800">Kelas Anda</h3>
               <span class="text-xs font-semibold text-slate-400">Semester ${APP_CONFIG.Semester_Aktif} ${APP_CONFIG.Tahun_Pelajaran}</span>
             </div>
@@ -1417,9 +1417,9 @@
               <table class="w-full text-sm text-left">
                 <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b">
                   <tr>
-                    <th class="px-3.5 py-3 w-12 text-center">No</th>
-                    <th class="px-3.5 py-3">Mapel</th>
-                    <th class="px-3.5 py-3">Kelas</th>
+                    <th class="px-3 py-3 w-10 text-center">No</th>
+                    <th class="px-3 py-3">Mapel</th>
+                    <th class="px-3 py-3">Kelas</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -1493,7 +1493,7 @@
     }
 
     // =========================================================================
-    // FORM ISI ABSENSI (8 KOLOM FULL-WIDTH LAYAR HP)
+    // FORM ISI ABSENSI (8 KOLOM FULL-WIDTH LAYAR HP + TOGGLE HADIR / KOSONGKAN)
     // =========================================================================
     function bukaFormIsiAbsen(editData = null) {
       const { idTugas } = ACTIVE_TUGAS;
@@ -1590,7 +1590,7 @@
               <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold">S = Sakit</span>
               <span class="px-2 py-0.5 rounded-md bg-red-100 text-red-800 font-bold">A = Alpa</span>
             </div>
-            <button type="button" onclick="setHadirSemua()"
+            <button type="button" id="btnToggleHadirSemua" onclick="toggleHadirSemua()"
               class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs cursor-pointer transition">
               ✓ Hadir Semua
             </button>
@@ -1652,6 +1652,7 @@
           </div>
         </div>
       `;
+      updateTombolToggleHadir();
       scrollKeAtas();
     }
 
@@ -1663,16 +1664,44 @@
           if (cb !== checkbox) cb.checked = false;
         });
       }
+      updateTombolToggleHadir();
     }
 
-    function setHadirSemua() {
-      document.querySelectorAll(".siswa-absen-row").forEach(row => {
-        row.classList.remove("row-belum-absen");
-        row.querySelectorAll(".hisa-check").forEach(cb => {
-          cb.checked = (cb.getAttribute("data-st") === "H");
+    function updateTombolToggleHadir() {
+      const btn = document.getElementById("btnToggleHadirSemua");
+      if (!btn) return;
+      const rows = Array.from(document.querySelectorAll(".siswa-absen-row"));
+      const adaYangTercentang = rows.some(r => r.querySelector(".hisa-check:checked"));
+
+      if (adaYangTercentang) {
+        btn.innerText = "↺ Kosongkan Semua";
+        btn.className = "bg-slate-200 hover:bg-red-100 text-slate-700 hover:text-red-700 text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs cursor-pointer transition";
+      } else {
+        btn.innerText = "✓ Hadir Semua";
+        btn.className = "bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs cursor-pointer transition";
+      }
+    }
+
+    function toggleHadirSemua() {
+      const rows = Array.from(document.querySelectorAll(".siswa-absen-row"));
+      const adaYangTercentang = rows.some(r => r.querySelector(".hisa-check:checked"));
+
+      if (adaYangTercentang) {
+        rows.forEach(row => {
+          row.classList.remove("row-belum-absen");
+          row.querySelectorAll(".hisa-check").forEach(cb => { cb.checked = false; });
         });
-      });
-      showToast("Semua siswa ditandai Hadir (H).");
+        showToast("Semua centang absensi dikosongkan.");
+      } else {
+        rows.forEach(row => {
+          row.classList.remove("row-belum-absen");
+          row.querySelectorAll(".hisa-check").forEach(cb => {
+            cb.checked = (cb.getAttribute("data-st") === "H");
+          });
+        });
+        showToast("Semua siswa ditandai Hadir (H).");
+      }
+      updateTombolToggleHadir();
     }
 
     function simpanFormAbsensi(idPertemuan) {
